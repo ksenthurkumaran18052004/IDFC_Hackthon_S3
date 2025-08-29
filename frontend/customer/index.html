@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDFC Bank - Smart Banking Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .banking-services {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card i {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .chatbot-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+        }
+
+        .chatbot-header h3 {
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .chatbot-header p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.customer {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.customer .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.ai .message-content {
+            background: #f1f3f4;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.ai .message-content.instant-action {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .message.ai .message-content.recommendation {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            border-color: #667eea;
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.05);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quick-action-btn {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .quick-action-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .recommendations-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .recommendations-panel h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .recommendation-card h4 {
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .recommendation-card p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-selector select {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            background: #f1f3f4;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .action-badge {
+            display: inline-block;
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        .sentiment-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 8px;
+        }
+
+        .sentiment-positive { background: #4CAF50; }
+        .sentiment-negative { background: #f44336; }
+        .sentiment-neutral { background: #FF9800; }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-container {
+                height: 500px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="bn">বাংলা</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ml">മലയാളം</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🏦 IDFC Bank</h1>
+            <p>Your Smart Banking Assistant - Powered by Gen AI</p>
+        </div>
+
+        <div class="recommendations-panel" id="recommendationsPanel" style="display: none;">
+            <h3>💡 Smart Recommendations</h3>
+            <div id="recommendationsList"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="banking-services">
+                <h2>🚀 Instant Banking Actions</h2>
+                <p>Get things done instantly with our AI-powered banking assistant</p>
+                
+                <div class="services-grid">
+                    <div class="service-card" onclick="sendQuickMessage('Freeze my debit card')">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Freeze Card</h3>
+                        <p>Instantly block your card if lost or stolen</p>
+                    </div>
+                    
+                    <div class="service-card" onclick="sendQuickMessage('Check my balance')">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Check Balance</h3>
+                        <p>Get your account balance instantly</p>
+                    </div>
+                    
+                    <div class="service-card" onclick="sendQuickMessage('Set my transaction limit to ₹5000')">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Set Limits</h3>
+                        <p>Update transaction limits instantly</p>
+                    </div>
+                    
+                    <div class="service-card" onclick="sendQuickMessage('Report lost card')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Report Lost Card</h3>
+                        <p>Report lost or stolen cards immediately</p>
+                    </div>
+                    
+                    <div class="service-card" onclick="sendQuickMessage('Transfer ₹1000 to John')">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Money Transfer</h3>
+                        <p>Send money to contacts instantly</p>
+                    </div>
+                    
+                    <div class="service-card" onclick="sendQuickMessage('Generate statement')">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Get Statement</h3>
+                        <p>Download your account statement</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <h3>🤖 Smart Banking Assistant</h3>
+                    <p>Ask me anything about your banking needs</p>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        <div class="message-content">
+                            Hello! I'm your IDFC Bank AI assistant. I can help you with instant banking actions, answer questions, and provide personalized recommendations. How can I assist you today?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="quick-actions">
+                    <div class="quick-action-btn" onclick="sendQuickMessage('How do I update my KYC?')">Update KYC</div>
+                    <div class="quick-action-btn" onclick="sendQuickMessage('What are the current FD rates?')">FD Rates</div>
+                    <div class="quick-action-btn" onclick="sendQuickMessage('How to apply for a loan?')">Loan Info</div>
+                    <div class="quick-action-btn" onclick="sendQuickMessage('Report suspicious transaction')">Report Fraud</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentConversationId = null;
+        let currentCustomerId = 'CUST001'; // This would come from authentication
+        let selectedLanguage = 'en';
+
+        // Initialize the chat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up language selector
+            document.getElementById('languageSelect').addEventListener('change', function(e) {
+                selectedLanguage = e.target.value;
+                sendQuickMessage('Change language to ' + e.target.options[e.target.selectedIndex].text);
+            });
+
+            // Load recommendations
+            loadRecommendations();
+        });
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add customer message to chat
+            addMessage(message, 'customer');
+            messageInput.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                const response = await fetch('/api/customer/chat/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        customer_id: currentCustomerId,
+                        message: message,
+                        language: selectedLanguage
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentConversationId = data.conversation_id;
+                    
+                    // Hide typing indicator
+                    hideTypingIndicator();
+                    
+                    // Add AI response
+                    addAIResponse(data);
+                    
+                    // Show recommendations if available
+                    if (data.proactive_recommendation) {
+                        showRecommendation(data.proactive_recommendation);
+                    }
+                } else {
+                    throw new Error(data.detail || 'Failed to send message');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                hideTypingIndicator();
+                addMessage('Sorry, I encountered an error. Please try again.', 'ai');
+            }
+        }
+
+        function addMessage(content, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.textContent = content;
+            
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addAIResponse(data) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai';
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            // Add action badge if it's an instant action
+            if (data.is_instant_action) {
+                messageContent.className += ' instant-action';
+                messageContent.innerHTML = `
+                    ${data.response}
+                    <span class="action-badge">✅ Instant Action</span>
+                `;
+            } else {
+                messageContent.textContent = data.response;
+            }
+            
+            // Add sentiment indicator
+            if (data.sentiment) {
+                const sentimentIndicator = document.createElement('span');
+                sentimentIndicator.className = `sentiment-indicator sentiment-${data.sentiment}`;
+                messageContent.appendChild(sentimentIndicator);
+            }
+            
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        async function loadRecommendations() {
+            try {
+                const response = await fetch(`/api/customer/recommendations?customer_id=${currentCustomerId}`);
+                const data = await response.json();
+                
+                if (response.ok && data.recommendations.length > 0) {
+                    showRecommendationsPanel(data.recommendations);
+                }
+            } catch (error) {
+                console.error('Error loading recommendations:', error);
+            }
+        }
+
+        function showRecommendationsPanel(recommendations) {
+            const panel = document.getElementById('recommendationsPanel');
+            const list = document.getElementById('recommendationsList');
+            
+            list.innerHTML = '';
+            recommendations.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'recommendation-card';
+                card.innerHTML = `
+                    <h4>${rec.title}</h4>
+                    <p>${rec.description}</p>
+                `;
+                card.onclick = () => sendQuickMessage(`Tell me more about ${rec.title}`);
+                list.appendChild(card);
+            });
+            
+            panel.style.display = 'block';
+        }
+
+        function showRecommendation(recommendation) {
+            const panel = document.getElementById('recommendationsPanel');
+            const list = document.getElementById('recommendationsList');
+            
+            const card = document.createElement('div');
+            card.className = 'recommendation-card';
+            card.innerHTML = `
+                <h4>💡 Smart Recommendation</h4>
+                <p>${recommendation}</p>
+            `;
+            card.onclick = () => sendQuickMessage(`Tell me more about this recommendation`);
+            
+            // Clear existing recommendations and add new one
+            list.innerHTML = '';
+            list.appendChild(card);
+            panel.style.display = 'block';
+        }
+
+        // WebSocket connection for real-time chat
+        function connectWebSocket() {
+            const ws = new WebSocket(`ws://localhost:8000/api/customer/ws/${currentCustomerId}`);
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                
+                if (data.error) {
+                    addMessage(`Error: ${data.error}`, 'ai');
+                } else {
+                    addAIResponse(data);
+                }
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+            };
+            
+            return ws;
+        }
+
+        // Initialize WebSocket connection
+        let ws = connectWebSocket();
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+2025-08-27 22:12:48,128 - ERROR - Missing packages: python-jose
+2025-08-27 22:12:48,129 - INFO - Installing missing packages...
+2025-08-27 22:15:57,795 - INFO - Starting GenAI Banking CX Platform...
+2025-08-27 22:15:57,795 - INFO - Creating directories...
+2025-08-27 22:15:57,796 - INFO - Created logs
+2025-08-27 22:15:57,796 - INFO - Created uploads
+2025-08-27 22:15:57,796 - INFO - Created frontend/customer
+2025-08-27 22:15:57,797 - INFO - Created frontend/admin
+2025-08-27 22:15:57,797 - INFO - Setting up environment...
+2025-08-27 22:15:57,797 - INFO - Set MONGODB_URL
+2025-08-27 22:15:57,797 - INFO - Set DATABASE_NAME
+2025-08-27 22:15:57,798 - INFO - Set USE_TINYLLAMA
+2025-08-27 22:15:57,798 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-27 22:15:57,800 - INFO - Set TINYLLAMA_DEVICE
+2025-08-27 22:15:57,800 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-27 22:15:57,800 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-27 22:15:57,800 - INFO - Set SECRET_KEY
+2025-08-27 22:15:57,801 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-27 22:15:57,801 - INFO - Set DEBUG
+2025-08-27 22:15:57,801 - INFO - Set HOST
+2025-08-27 22:15:57,801 - INFO - Set PORT
+2025-08-27 22:15:57,801 - INFO - Checking dependencies...
+2025-08-27 22:15:58,234 - INFO - OK fastapi
+2025-08-27 22:15:58,280 - INFO - OK uvicorn
+2025-08-27 22:15:58,449 - INFO - OK motor
+2025-08-27 22:15:58,449 - INFO - OK pymongo
+2025-08-27 22:16:00,484 - INFO - OK transformers
+2025-08-27 22:16:00,484 - INFO - OK torch
+2025-08-27 22:16:00,511 - INFO - OK langchain
+2025-08-27 22:16:00,511 - ERROR - Missing python-jose
+2025-08-27 22:16:00,512 - INFO - OK passlib
+2025-08-27 22:16:00,512 - INFO - OK python-multipart
+2025-08-27 22:16:00,512 - ERROR - Missing packages: python-jose
+2025-08-27 22:16:00,512 - INFO - Installing missing packages...
+2025-08-27 22:16:01,868 - INFO - All dependencies are available
+2025-08-27 22:16:01,868 - INFO - Checking MongoDB connection...
+2025-08-27 22:16:01,979 - INFO - MongoDB is running
+2025-08-27 22:16:01,979 - INFO - Checking AI models...
+2025-08-27 22:16:01,980 - INFO - TinyLlama model found
+2025-08-27 22:16:01,980 - INFO - Starting FastAPI application...
+2025-08-27 22:16:29,156 - ERROR - Failed to start application: cannot import name 'MessageResponse' from 'routers.customer_router' (C:\Users\shant\Desktop\IDFC Hack try pannu da\routers\customer_router.py)
+2025-08-27 22:16:53,768 - INFO - Starting GenAI Banking CX Platform...
+2025-08-27 22:16:53,768 - INFO - Creating directories...
+2025-08-27 22:16:53,769 - INFO - Created logs
+2025-08-27 22:16:53,769 - INFO - Created uploads
+2025-08-27 22:16:53,769 - INFO - Created frontend/customer
+2025-08-27 22:16:53,770 - INFO - Created frontend/admin
+2025-08-27 22:16:53,770 - INFO - Setting up environment...
+2025-08-27 22:16:53,770 - INFO - Set MONGODB_URL
+2025-08-27 22:16:53,770 - INFO - Set DATABASE_NAME
+2025-08-27 22:16:53,770 - INFO - Set USE_TINYLLAMA
+2025-08-27 22:16:53,770 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-27 22:16:53,770 - INFO - Set TINYLLAMA_DEVICE
+2025-08-27 22:16:53,771 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-27 22:16:53,771 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-27 22:16:53,771 - INFO - Set SECRET_KEY
+2025-08-27 22:16:53,771 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-27 22:16:53,771 - INFO - Set DEBUG
+2025-08-27 22:16:53,771 - INFO - Set HOST
+2025-08-27 22:16:53,771 - INFO - Set PORT
+2025-08-27 22:16:53,771 - INFO - Checking dependencies...
+2025-08-27 22:16:54,236 - INFO - OK fastapi
+2025-08-27 22:16:54,286 - INFO - OK uvicorn
+2025-08-27 22:16:54,460 - INFO - OK motor
+2025-08-27 22:16:54,461 - INFO - OK pymongo
+2025-08-27 22:16:56,508 - INFO - OK transformers
+2025-08-27 22:16:56,508 - INFO - OK torch
+2025-08-27 22:16:56,535 - INFO - OK langchain
+2025-08-27 22:16:56,536 - ERROR - Missing python-jose
+2025-08-27 22:16:56,537 - INFO - OK passlib
+2025-08-27 22:16:56,537 - INFO - OK python-multipart
+2025-08-27 22:16:56,537 - ERROR - Missing packages: python-jose
+2025-08-27 22:16:56,537 - INFO - Installing missing packages...
+2025-08-27 22:16:57,827 - INFO - All dependencies are available
+2025-08-27 22:16:57,827 - INFO - Checking MongoDB connection...
+2025-08-27 22:16:57,844 - INFO - MongoDB is running
+2025-08-27 22:16:57,845 - INFO - Checking AI models...
+2025-08-27 22:16:57,845 - INFO - TinyLlama model found
+2025-08-27 22:16:57,845 - INFO - Starting FastAPI application...
+2025-08-27 22:17:01,183 - ERROR - Failed to start application: cannot import name 'KnowledgeBase' from 'models' (C:\Users\shant\Desktop\IDFC Hack try pannu da\models.py)
+2025-08-27 22:18:31,032 - INFO - Starting GenAI Banking CX Platform...
+2025-08-27 22:18:31,032 - INFO - Creating directories...
+2025-08-27 22:18:31,033 - INFO - Created logs
+2025-08-27 22:18:31,033 - INFO - Created uploads
+2025-08-27 22:18:31,033 - INFO - Created frontend/customer
+2025-08-27 22:18:31,033 - INFO - Created frontend/admin
+2025-08-27 22:18:31,033 - INFO - Setting up environment...
+2025-08-27 22:18:31,034 - INFO - Set MONGODB_URL
+2025-08-27 22:18:31,034 - INFO - Set DATABASE_NAME
+2025-08-27 22:18:31,034 - INFO - Set USE_TINYLLAMA
+2025-08-27 22:18:31,034 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-27 22:18:31,034 - INFO - Set TINYLLAMA_DEVICE
+2025-08-27 22:18:31,034 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-27 22:18:31,034 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-27 22:18:31,034 - INFO - Set SECRET_KEY
+2025-08-27 22:18:31,034 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-27 22:18:31,034 - INFO - Set DEBUG
+2025-08-27 22:18:31,035 - INFO - Set HOST
+2025-08-27 22:18:31,035 - INFO - Set PORT
+2025-08-27 22:18:31,035 - INFO - Checking dependencies...
+2025-08-27 22:18:31,471 - INFO - OK fastapi
+2025-08-27 22:18:31,521 - INFO - OK uvicorn
+2025-08-27 22:18:31,709 - INFO - OK motor
+2025-08-27 22:18:31,709 - INFO - OK pymongo
+2025-08-27 22:18:33,734 - INFO - OK transformers
+2025-08-27 22:18:33,734 - INFO - OK torch
+2025-08-27 22:18:33,760 - INFO - OK langchain
+2025-08-27 22:18:33,761 - ERROR - Missing python-jose
+2025-08-27 22:18:33,761 - INFO - OK passlib
+2025-08-27 22:18:33,762 - INFO - OK python-multipart
+2025-08-27 22:18:33,762 - ERROR - Missing packages: python-jose
+2025-08-27 22:18:33,762 - INFO - Installing missing packages...
+2025-08-27 22:18:35,062 - INFO - All dependencies are available
+2025-08-27 22:18:35,062 - INFO - Checking MongoDB connection...
+2025-08-27 22:18:35,089 - INFO - MongoDB is running
+2025-08-27 22:18:35,090 - INFO - Checking AI models...
+2025-08-27 22:18:35,091 - INFO - TinyLlama model found
+2025-08-27 22:18:35,092 - INFO - Starting FastAPI application...
+2025-08-27 22:18:42,657 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:18:45,823 - INFO - AI models initialized successfully
+2025-08-27 22:18:45,846 - ERROR - Failed to start application: cannot import name 'Feedback' from 'models' (C:\Users\shant\Desktop\IDFC Hack try pannu da\models.py)
+2025-08-27 22:19:10,629 - INFO - Starting GenAI Banking CX Platform...
+2025-08-27 22:19:10,629 - INFO - Creating directories...
+2025-08-27 22:19:10,630 - INFO - Created logs
+2025-08-27 22:19:10,630 - INFO - Created uploads
+2025-08-27 22:19:10,630 - INFO - Created frontend/customer
+2025-08-27 22:19:10,631 - INFO - Created frontend/admin
+2025-08-27 22:19:10,631 - INFO - Setting up environment...
+2025-08-27 22:19:10,631 - INFO - Set MONGODB_URL
+2025-08-27 22:19:10,631 - INFO - Set DATABASE_NAME
+2025-08-27 22:19:10,631 - INFO - Set USE_TINYLLAMA
+2025-08-27 22:19:10,631 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-27 22:19:10,632 - INFO - Set TINYLLAMA_DEVICE
+2025-08-27 22:19:10,632 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-27 22:19:10,632 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-27 22:19:10,632 - INFO - Set SECRET_KEY
+2025-08-27 22:19:10,632 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-27 22:19:10,632 - INFO - Set DEBUG
+2025-08-27 22:19:10,633 - INFO - Set HOST
+2025-08-27 22:19:10,633 - INFO - Set PORT
+2025-08-27 22:19:10,633 - INFO - Checking dependencies...
+2025-08-27 22:19:11,123 - INFO - OK fastapi
+2025-08-27 22:19:11,174 - INFO - OK uvicorn
+2025-08-27 22:19:11,353 - INFO - OK motor
+2025-08-27 22:19:11,354 - INFO - OK pymongo
+2025-08-27 22:19:13,803 - INFO - OK transformers
+2025-08-27 22:19:13,803 - INFO - OK torch
+2025-08-27 22:19:13,840 - INFO - OK langchain
+2025-08-27 22:19:13,840 - ERROR - Missing python-jose
+2025-08-27 22:19:13,841 - INFO - OK passlib
+2025-08-27 22:19:13,841 - INFO - OK python-multipart
+2025-08-27 22:19:13,841 - ERROR - Missing packages: python-jose
+2025-08-27 22:19:13,842 - INFO - Installing missing packages...
+2025-08-27 22:19:15,312 - INFO - All dependencies are available
+2025-08-27 22:19:15,313 - INFO - Checking MongoDB connection...
+2025-08-27 22:19:15,354 - INFO - MongoDB is running
+2025-08-27 22:19:15,354 - INFO - Checking AI models...
+2025-08-27 22:19:15,355 - INFO - TinyLlama model found
+2025-08-27 22:19:15,355 - INFO - Starting FastAPI application...
+2025-08-27 22:19:21,443 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:19:23,815 - INFO - AI models initialized successfully
+2025-08-27 22:19:30,201 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:19:32,975 - INFO - AI models initialized successfully
+2025-08-27 22:19:38,156 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:19:41,038 - INFO - AI models initialized successfully
+2025-08-27 22:19:41,181 - INFO - Platform is starting up...
+2025-08-27 22:19:41,181 - INFO - Please wait for the application to fully initialize...
+2025-08-27 22:20:02,595 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:20:06,472 - INFO - AI models initialized successfully
+2025-08-27 22:20:12,413 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:20:15,540 - INFO - AI models initialized successfully
+2025-08-27 22:24:28,571 - INFO - Starting GenAI Banking CX Platform...
+2025-08-27 22:24:28,572 - INFO - Creating directories...
+2025-08-27 22:24:28,572 - INFO - Created logs
+2025-08-27 22:24:28,572 - INFO - Created uploads
+2025-08-27 22:24:28,572 - INFO - Created frontend/customer
+2025-08-27 22:24:28,573 - INFO - Created frontend/admin
+2025-08-27 22:24:28,573 - INFO - Setting up environment...
+2025-08-27 22:24:28,573 - INFO - Set MONGODB_URL
+2025-08-27 22:24:28,573 - INFO - Set DATABASE_NAME
+2025-08-27 22:24:28,573 - INFO - Set USE_TINYLLAMA
+2025-08-27 22:24:28,573 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-27 22:24:28,573 - INFO - Set TINYLLAMA_DEVICE
+2025-08-27 22:24:28,574 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-27 22:24:28,574 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-27 22:24:28,574 - INFO - Set SECRET_KEY
+2025-08-27 22:24:28,574 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-27 22:24:28,574 - INFO - Set DEBUG
+2025-08-27 22:24:28,574 - INFO - Set HOST
+2025-08-27 22:24:28,574 - INFO - Set PORT
+2025-08-27 22:24:28,574 - INFO - Checking dependencies...
+2025-08-27 22:24:29,113 - INFO - OK fastapi
+2025-08-27 22:24:29,176 - INFO - OK uvicorn
+2025-08-27 22:24:29,395 - INFO - OK motor
+2025-08-27 22:24:29,395 - INFO - OK pymongo
+2025-08-27 22:24:32,565 - INFO - OK transformers
+2025-08-27 22:24:32,565 - INFO - OK torch
+2025-08-27 22:24:32,608 - INFO - OK langchain
+2025-08-27 22:24:32,608 - ERROR - Missing python-jose
+2025-08-27 22:24:32,609 - INFO - OK passlib
+2025-08-27 22:24:32,610 - INFO - OK python-multipart
+2025-08-27 22:24:32,610 - ERROR - Missing packages: python-jose
+2025-08-27 22:24:32,610 - INFO - Installing missing packages...
+2025-08-27 22:24:34,355 - INFO - All dependencies are available
+2025-08-27 22:24:34,355 - INFO - Checking MongoDB connection...
+2025-08-27 22:24:34,416 - INFO - MongoDB is running
+2025-08-27 22:24:34,417 - INFO - Checking AI models...
+2025-08-27 22:24:34,417 - INFO - TinyLlama model found
+2025-08-27 22:24:34,418 - INFO - Starting FastAPI application...
+2025-08-27 22:24:41,032 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:24:43,309 - INFO - AI models initialized successfully
+2025-08-27 22:24:47,299 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:24:49,967 - INFO - AI models initialized successfully
+2025-08-27 22:24:55,979 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:24:59,146 - INFO - AI models initialized successfully
+2025-08-27 22:24:59,295 - INFO - Platform is starting up...
+2025-08-27 22:24:59,295 - INFO - Please wait for the application to fully initialize...
+2025-08-27 22:25:18,640 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:25:21,489 - INFO - AI models initialized successfully
+2025-08-27 22:25:27,185 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:25:30,255 - INFO - AI models initialized successfully
+2025-08-27 22:29:23,416 - INFO - Starting GenAI Banking CX Platform...
+2025-08-27 22:29:23,417 - INFO - Creating directories...
+2025-08-27 22:29:23,417 - INFO - Created logs
+2025-08-27 22:29:23,418 - INFO - Created uploads
+2025-08-27 22:29:23,419 - INFO - Created frontend/customer
+2025-08-27 22:29:23,420 - INFO - Created frontend/admin
+2025-08-27 22:29:23,420 - INFO - Setting up environment...
+2025-08-27 22:29:23,421 - INFO - Set MONGODB_URL
+2025-08-27 22:29:23,421 - INFO - Set DATABASE_NAME
+2025-08-27 22:29:23,422 - INFO - Set USE_TINYLLAMA
+2025-08-27 22:29:23,422 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-27 22:29:23,422 - INFO - Set TINYLLAMA_DEVICE
+2025-08-27 22:29:23,422 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-27 22:29:23,423 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-27 22:29:23,423 - INFO - Set SECRET_KEY
+2025-08-27 22:29:23,423 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-27 22:29:23,424 - INFO - Set DEBUG
+2025-08-27 22:29:23,424 - INFO - Set HOST
+2025-08-27 22:29:23,424 - INFO - Set PORT
+2025-08-27 22:29:23,424 - INFO - Checking dependencies...
+2025-08-27 22:29:24,433 - INFO - OK fastapi
+2025-08-27 22:29:24,544 - INFO - OK uvicorn
+2025-08-27 22:29:24,987 - INFO - OK motor
+2025-08-27 22:29:24,987 - INFO - OK pymongo
+2025-08-27 22:29:30,553 - INFO - OK transformers
+2025-08-27 22:29:30,554 - INFO - OK torch
+2025-08-27 22:29:30,638 - INFO - OK langchain
+2025-08-27 22:29:30,639 - ERROR - Missing python-jose
+2025-08-27 22:29:30,642 - INFO - OK passlib
+2025-08-27 22:29:30,642 - INFO - OK python-multipart
+2025-08-27 22:29:30,642 - ERROR - Missing packages: python-jose
+2025-08-27 22:29:30,642 - INFO - Installing missing packages...
+2025-08-27 22:29:33,616 - INFO - All dependencies are available
+2025-08-27 22:29:33,617 - INFO - Checking MongoDB connection...
+2025-08-27 22:29:33,699 - INFO - MongoDB is running
+2025-08-27 22:29:33,700 - INFO - Checking AI models...
+2025-08-27 22:29:33,700 - INFO - TinyLlama model found
+2025-08-27 22:29:33,700 - INFO - Starting FastAPI application...
+2025-08-27 22:29:43,713 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:29:46,346 - INFO - AI models initialized successfully
+2025-08-27 22:29:50,831 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:29:53,939 - INFO - AI models initialized successfully
+2025-08-27 22:30:00,658 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:30:04,189 - INFO - AI models initialized successfully
+2025-08-27 22:30:04,358 - INFO - Platform is starting up...
+2025-08-27 22:30:04,358 - INFO - Please wait for the application to fully initialize...
+2025-08-27 22:30:24,380 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:30:28,076 - INFO - AI models initialized successfully
+2025-08-27 22:30:33,642 - INFO - Loaded TinyLlama model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-08-27 22:30:36,820 - INFO - AI models initialized successfully
+2025-08-27 22:41:15,021 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:15,035 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:15,043 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:15,248 - INFO - Connected to MongoDB successfully!
+2025-08-27 22:41:15,272 - INFO - Database initialized successfully
+2025-08-27 22:41:15,273 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:15,273 - INFO - AI engine initialized (models will load on first use)
+2025-08-27 22:41:59,195 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:59,203 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:59,277 - INFO - Connected to MongoDB successfully!
+2025-08-27 22:41:59,288 - INFO - Database initialized successfully
+2025-08-27 22:41:59,288 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:41:59,288 - INFO - AI engine initialized (models will load on first use)
+2025-08-27 22:42:10,693 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:42:10,705 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:42:10,793 - INFO - Connected to MongoDB successfully!
+2025-08-27 22:42:10,811 - INFO - Database initialized successfully
+2025-08-27 22:42:10,811 - INFO - AI Engine initialized (models will load on first use)
+2025-08-27 22:42:10,812 - INFO - AI engine initialized (models will load on first use)
