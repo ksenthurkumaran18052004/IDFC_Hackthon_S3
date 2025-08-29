@@ -39,7 +39,7 @@ class FraudAlertUpdate(BaseModel):
 ai_engine = AIEngine()
 
 @router.get("/dashboard", response_model=SystemStats)
-async def get_admin_dashboard(current_user: User = Depends(require_admin)):
+async def get_admin_dashboard(current_user: User = Depends(require_admin())):
     """Get system overview statistics."""
     try:
         db = get_database()
@@ -86,7 +86,7 @@ async def get_admin_dashboard(current_user: User = Depends(require_admin)):
         )
 
 @router.get("/users", response_model=List[Dict[str, Any]])
-async def get_all_users(current_user: User = Depends(require_admin)):
+async def get_all_users(current_user: User = Depends(require_admin())):
     """Get all users with their details."""
     try:
         db = get_database()
@@ -130,7 +130,7 @@ async def get_all_users(current_user: User = Depends(require_admin)):
 async def manage_user(
     user_id: str,
     user_action: UserManagement,
-    current_user: User = Depends(require_admin)
+    current_user: User = Depends(require_admin())
 ):
     """Manage user accounts (activate, deactivate, change role)."""
     try:
@@ -188,7 +188,7 @@ async def manage_user(
         )
 
 @router.get("/tickets/overview", response_model=Dict[str, Any])
-async def get_tickets_overview(current_user: User = Depends(require_admin)):
+async def get_tickets_overview(current_user: User = Depends(require_admin())):
     """Get comprehensive tickets overview."""
     try:
         db = get_database()
@@ -249,7 +249,7 @@ async def get_tickets_overview(current_user: User = Depends(require_admin)):
         )
 
 @router.get("/agents/performance", response_model=List[Dict[str, Any]])
-async def get_agents_performance(current_user: User = Depends(require_admin)):
+async def get_agents_performance(current_user: User = Depends(require_admin())):
     """Get performance metrics for all agents."""
     try:
         db = get_database()
@@ -321,7 +321,7 @@ async def get_agents_performance(current_user: User = Depends(require_admin)):
 @router.post("/knowledge-base", response_model=Dict[str, str])
 async def create_knowledge_article(
     article_data: KnowledgeArticleCreate,
-    current_user: User = Depends(require_admin)
+    current_user: User = Depends(require_admin())
 ):
     """Create a new knowledge base article."""
     try:
@@ -336,7 +336,7 @@ async def create_knowledge_article(
             created_by=current_user.id
         )
         
-        result = await db.knowledge_articles.insert_one(new_article.dict())
+        result = await db.knowledge_base.insert_one(new_article.dict())
         
         return {
             "message": "Knowledge article created successfully",
@@ -349,7 +349,7 @@ async def create_knowledge_article(
         )
 
 @router.get("/knowledge-base", response_model=List[Dict[str, Any]])
-async def get_knowledge_base(current_user: User = Depends(require_admin)):
+async def get_knowledge_base(current_user: User = Depends(require_admin())):
     """Get all knowledge base articles."""
     try:
         db = get_database()
@@ -365,7 +365,7 @@ async def get_knowledge_base(current_user: User = Depends(require_admin)):
         )
 
 @router.get("/fraud-alerts", response_model=List[Dict[str, Any]])
-async def get_fraud_alerts(current_user: User = Depends(require_admin)):
+async def get_fraud_alerts(current_user: User = Depends(require_admin())):
     """Get all fraud alerts."""
     try:
         db = get_database()
@@ -394,7 +394,7 @@ async def get_fraud_alerts(current_user: User = Depends(require_admin)):
 async def update_fraud_alert(
     alert_id: str,
     alert_update: FraudAlertUpdate,
-    current_user: User = Depends(require_admin)
+    current_user: User = Depends(require_admin())
 ):
     """Update fraud alert status and assignment."""
     try:
@@ -434,7 +434,7 @@ async def update_fraud_alert(
         )
 
 @router.get("/system/health", response_model=Dict[str, Any])
-async def get_system_health(current_user: User = Depends(require_admin)):
+async def get_system_health(current_user: User = Depends(require_admin())):
     """Get system health and performance metrics."""
     try:
         db = get_database()

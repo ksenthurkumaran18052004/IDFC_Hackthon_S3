@@ -32,12 +32,28 @@ class PerformanceMetrics(BaseModel):
     change_percentage: float
     trend: str
 
+class CustomerExperienceKPIs(BaseModel):
+    csat: float
+    nps: float
+    digital_adoption_rate: float
+
+class OperationalEfficiencyKPIs(BaseModel):
+    aht_minutes: float
+    fcr_rate: float
+    cost_to_serve: float
+
+class ComplianceRiskKPIs(BaseModel):
+    data_privacy_incidents: int
+    audit_log_coverage: float
+    ethical_ai_compliance: float
+    pii_in_requests_rate: float
+
 # Initialize AI engine
 ai_engine = AIEngine()
 
 @router.get("/overview", response_model=Dict[str, Any])
 async def get_analytics_overview(
-    current_user: User = Depends(require_admin_or_supervisor),
+    current_user: User = Depends(require_admin_or_supervisor()),
     start_date: Optional[datetime] = None,
     end_date: Optional[datetime] = None
 ):
@@ -123,7 +139,7 @@ async def get_analytics_overview(
 @router.get("/customer-journey/{customer_id}", response_model=CustomerJourneyAnalytics)
 async def get_customer_journey_analytics(
     customer_id: str,
-    current_user: User = Depends(require_admin_or_supervisor)
+    current_user: User = Depends(require_admin_or_supervisor())
 ):
     """Get detailed customer journey analytics."""
     try:
@@ -209,7 +225,7 @@ async def get_customer_journey_analytics(
 
 @router.get("/performance-trends", response_model=List[PerformanceMetrics])
 async def get_performance_trends(
-    current_user: User = Depends(require_admin_or_supervisor),
+    current_user: User = Depends(require_admin_or_supervisor()),
     days: int = 30
 ):
     """Get performance trends over time."""
@@ -317,7 +333,7 @@ async def get_performance_trends(
 @router.get("/agent-performance/{agent_id}", response_model=Dict[str, Any])
 async def get_agent_performance_analytics(
     agent_id: str,
-    current_user: User = Depends(require_admin_or_supervisor),
+    current_user: User = Depends(require_admin_or_supervisor()),
     start_date: Optional[datetime] = None,
     end_date: Optional[datetime] = None
 ):
@@ -434,7 +450,7 @@ async def get_agent_performance_analytics(
 
 @router.get("/fraud-detection", response_model=Dict[str, Any])
 async def get_fraud_detection_analytics(
-    current_user: User = Depends(require_admin_or_supervisor),
+    current_user: User = Depends(require_admin_or_supervisor()),
     start_date: Optional[datetime] = None,
     end_date: Optional[datetime] = None
 ):
@@ -504,7 +520,7 @@ async def get_fraud_detection_analytics(
 
 @router.get("/multilingual-support", response_model=Dict[str, Any])
 async def get_multilingual_support_analytics(
-    current_user: User = Depends(require_admin_or_supervisor),
+    current_user: User = Depends(require_admin_or_supervisor()),
     start_date: Optional[datetime] = None,
     end_date: Optional[datetime] = None
 ):
@@ -575,3 +591,148 @@ async def get_multilingual_support_analytics(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to fetch multilingual support analytics: {str(e)}"
         )
+
+@router.get("/kpis/customer-experience", response_model=CustomerExperienceKPIs)
+async def get_customer_experience_kpis(
+    current_user: User = Depends(require_admin_or_supervisor()),
+    days: int = 30
+):
+    try:
+        db = get_database()
+        end_date = datetime.utcnow()
+        start_date = end_date - timedelta(days=days)
+
+        # CSAT from feedback ratings (1-5)
+        feedback = await db.feedback.find({
+            "created_at": {"$gte": start_date, "$lte": end_date}
+        }).to_list(length=10000)
+        csat = round(sum(f.get("rating", 0) for f in feedback) / len(feedback), 2) if feedback else 0
+
+        # NPS from feedback.nps_score (-100..100) or fallback mapping from rating
+        promoters = passives = detractors = 0
+        for f in feedback:
+            score = f.get("nps_score")
+            if score is None:
+                # Map 5->promoter, 4->passive, <=3 detractor
+                r = f.get("rating", 0)
+                score = 10 if r == 5 else (7 if r == 4 else 3)
+            if score >= 9:
+                promoters += 1
+            elif score >= 7:
+                passives += 1
+            else:
+                detractors += 1
+        total = promoters + passives + detractors
+        nps = round(((promoters - detractors) / total * 100), 2) if total > 0 else 0.0
+
+        # Digital adoption: share of interactions that are digital (app/chat) vs voice
+        conversations = await db.conversations.find({
+            "start_time": {"$gte": start_date, "$lte": end_date}
+        }).to_list(length=10000)
+        digital = len([c for c in conversations if c.get("conversation_type") in ["chat", "app"]])
+        digital_adoption_rate = round((digital / len(conversations) * 100), 2) if conversations else 0.0
+
+        return CustomerExperienceKPIs(csat=csat, nps=nps, digital_adoption_rate=digital_adoption_rate)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to compute customer experience KPIs: {e}")
+
+@router.get("/kpis/operational-efficiency", response_model=OperationalEfficiencyKPIs)
+async def get_operational_efficiency_kpis(
+    current_user: User = Depends(require_admin_or_supervisor()),
+    days: int = 30
+):
+    try:
+        db = get_database()
+        end_date = datetime.utcnow()
+        start_date = end_date - timedelta(days=days)
+
+        # AHT: average conversation duration in minutes
+        conversations = await db.conversations.find({
+            "start_time": {"$gte": start_date, "$lte": end_date}
+        }).to_list(length=10000)
+        aht_seconds = 0
+        if conversations:
+            aht_seconds = sum(c.get("duration", 0) for c in conversations) / len(conversations)
+        aht_minutes = round(aht_seconds / 60, 2)
+
+        # FCR: tickets resolved without any prior ticket within X days (proxy via conversations with no follow-up ticket)
+        tickets = await db.tickets.find({
+            "created_at": {"$gte": start_date, "$lte": end_date}
+        }).to_list(length=10000)
+        # Proxy heuristic: resolved tickets that have no additional tickets by same customer within 7 days
+        resolved = [t for t in tickets if t.get("status") == "resolved"]
+        fcr_hits = 0
+        for t in resolved:
+            follow_up = await db.tickets.find_one({
+                "customer_id": t.get("customer_id"),
+                "created_at": {"$gt": t.get("created_at"), "$lte": t.get("created_at") + timedelta(days=7)}
+            })
+            if not follow_up:
+                fcr_hits += 1
+        fcr_rate = round((fcr_hits / len(resolved) * 100), 2) if resolved else 0.0
+
+        # Cost-to-serve: proxy model combining avg conversation time and ticket volume
+        # cost = base_cost_per_contact * volume + time_cost_factor * avg_duration_minutes
+        base_cost_per_contact = 0.25  # demo constant (USD)
+        time_cost_factor = 0.05       # demo constant per minute
+        volume = len(conversations) + len(tickets)
+        cost_to_serve = round(base_cost_per_contact * volume + time_cost_factor * aht_minutes * volume, 2)
+
+        return OperationalEfficiencyKPIs(aht_minutes=aht_minutes, fcr_rate=fcr_rate, cost_to_serve=cost_to_serve)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to compute operational efficiency KPIs: {e}")
+
+@router.get("/kpis/compliance-risk", response_model=ComplianceRiskKPIs)
+async def get_compliance_risk_kpis(
+    current_user: User = Depends(require_admin_or_supervisor()),
+    days: int = 30
+):
+    try:
+        db = get_database()
+        end_date = datetime.utcnow()
+        start_date = end_date - timedelta(days=days)
+
+        # Data privacy incidents: count of fraud alerts with type/privacy_violation or audit_logs with severity
+        privacy_alerts = await db.audit_logs.count_documents({
+            "created_at": {"$gte": start_date, "$lte": end_date},
+            "category": "privacy",
+            "level": {"$in": ["error", "critical"]}
+        })
+
+        # Audit log coverage: fraction of API requests that have an audit entry
+        total_requests = await db.analytics.count_documents({
+            "metric_name": "request_count",
+            "timestamp": {"$gte": start_date, "$lte": end_date}
+        })
+        audited_requests = await db.audit_logs.count_documents({
+            "created_at": {"$gte": start_date, "$lte": end_date},
+            "category": "api_request"
+        })
+        audit_log_coverage = round((audited_requests / total_requests * 100), 2) if total_requests else 0.0
+
+        # Ethical AI compliance: percentage of AI decisions with explanation metadata present
+        ai_events = await db.analytics.count_documents({
+            "metric_name": "ai_decision",
+            "timestamp": {"$gte": start_date, "$lte": end_date}
+        })
+        ai_explained = await db.analytics.count_documents({
+            "metric_name": "ai_decision_explained",
+            "timestamp": {"$gte": start_date, "$lte": end_date}
+        })
+        ethical_ai_compliance = round((ai_explained / ai_events * 100), 2) if ai_events else 0.0
+
+        # PII in requests rate: proxy via audit logs flagged as pii_detected
+        pii_flags = await db.audit_logs.count_documents({
+            "created_at": {"$gte": start_date, "$lte": end_date},
+            "pii_detected": True
+        })
+        pii_in_requests_rate = round((pii_flags / max(audited_requests, 1) * 100), 2)
+
+        return ComplianceRiskKPIs(
+            data_privacy_incidents=int(privacy_alerts),
+            audit_log_coverage=audit_log_coverage,
+            ethical_ai_compliance=ethical_ai_compliance,
+            pii_in_requests_rate=pii_in_requests_rate
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to compute compliance & risk KPIs: {e}")

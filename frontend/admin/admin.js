@@ -238,6 +238,8 @@ class AdminDashboard {
     async loadAnalytics() {
         try {
             const period = document.getElementById('analytics-period').value;
+            // Load KPI cards
+            await this.loadKpis(period);
             
             // Load performance trends
             const trendsResponse = await fetch(`/api/analytics/performance-trends?days=${period}`);
@@ -308,6 +310,35 @@ class AdminDashboard {
         } catch (error) {
             console.error('Error loading analytics:', error);
             this.showAlert('Error loading analytics', 'danger');
+        }
+    }
+
+    async loadKpis(period) {
+        try {
+            // Customer Experience KPIs
+            const cxRes = await fetch(`/api/analytics/kpis/customer-experience?days=${period}`);
+            const cx = await cxRes.json();
+            document.getElementById('kpi-csat').textContent = cx.csat?.toFixed ? cx.csat.toFixed(2) : cx.csat;
+            document.getElementById('kpi-nps').textContent = `NPS: ${cx.nps}`;
+            document.getElementById('kpi-digital').textContent = `Digital Adoption: ${cx.digital_adoption_rate}%`;
+
+            // Operational Efficiency KPIs
+            const opRes = await fetch(`/api/analytics/kpis/operational-efficiency?days=${period}`);
+            const op = await opRes.json();
+            document.getElementById('kpi-aht').textContent = op.aht_minutes;
+            document.getElementById('kpi-fcr').textContent = `FCR: ${op.fcr_rate}%`;
+            document.getElementById('kpi-cts').textContent = `Cost-to-Serve: $${op.cost_to_serve}`;
+
+            // Compliance & Risk KPIs
+            const crRes = await fetch(`/api/analytics/kpis/compliance-risk?days=${period}`);
+            const cr = await crRes.json();
+            document.getElementById('kpi-privacy').textContent = cr.data_privacy_incidents;
+            document.getElementById('kpi-audit').textContent = `Audit Coverage: ${cr.audit_log_coverage}%`;
+            document.getElementById('kpi-ethics').textContent = `Ethical AI: ${cr.ethical_ai_compliance}%`;
+            document.getElementById('kpi-pii').textContent = `PII in Requests: ${cr.pii_in_requests_rate}%`;
+        } catch (e) {
+            console.error('Error loading KPIs:', e);
+            this.showAlert('Error loading KPIs', 'danger');
         }
     }
 
