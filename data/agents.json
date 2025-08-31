@@ -1,0 +1,35 @@
+[
+  {
+    "agent_id": "AGENT001",
+    "name": "Sita Devi",
+    "email": "sita.devi@bank.com",
+    "role": "customer_service",
+    "department": "Customer Support",
+    "created_at": "2025-08-29T21:44:56.638999",
+    "is_active": true,
+    "languages": [
+      "en",
+      "hi",
+      "ta"
+    ],
+    "performance_score": 4.5,
+    "assigned_tickets": 0
+  },
+  {
+    "agent_id": "AGENT002",
+    "name": "Rajesh Kumar",
+    "email": "rajesh.kumar@bank.com",
+    "role": "senior_agent",
+    "department": "Customer Support",
+    "created_at": "2025-08-29T21:44:56.638999",
+    "is_active": true,
+    "languages": [
+      "en",
+      "hi",
+      "te",
+      "bn"
+    ],
+    "performance_score": 4.8,
+    "assigned_tickets": 0
+  }
+]

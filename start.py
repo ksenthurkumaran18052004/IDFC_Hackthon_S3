@@ -63,26 +63,20 @@ def check_dependencies():
     return True
 
 def check_mongodb():
-    """Check if MongoDB is running."""
-    logger.info("Checking MongoDB connection...")
+    """Check if local database is available."""
+    logger.info("Checking local database...")
     
     try:
-        import motor.motor_asyncio
-        import asyncio
-        
-        async def test_connection():
-            try:
-                client = motor.motor_asyncio.AsyncIOMotorClient("mongodb://localhost:27017")
-                await client.admin.command('ping')
-                logger.info("MongoDB is running")
-                return True
-            except Exception as e:
-                logger.error(f"MongoDB connection failed: {e}")
-                return False
-        
-        return asyncio.run(test_connection())
+        # Check if data directory exists
+        data_dir = Path("data")
+        if data_dir.exists():
+            logger.info("Local database is available")
+            return True
+        else:
+            logger.error("Local database not found")
+            return False
     except Exception as e:
-        logger.error(f"MongoDB check failed: {e}")
+        logger.error(f"Database check failed: {e}")
         return False
 
 def create_directories():
@@ -118,8 +112,9 @@ def setup_environment():
     logger.info("Setting up environment...")
     
     env_vars = {
-        'MONGODB_URL': 'mongodb://localhost:27017',
+        'MONGODB_URL': 'local://data',
         'DATABASE_NAME': 'banking_cx',
+        'USE_LOCAL_DATABASE': 'True',
         'USE_TINYLLAMA': 'True',
         'TINYLLAMA_LOCAL_PATH': 'tinyllama_model',
         'TINYLLAMA_DEVICE': 'cpu',
@@ -222,10 +217,9 @@ def main():
         logger.error("Dependency check failed")
         return False
     
-    # Check MongoDB
+    # Check local database
     if not check_mongodb():
-        logger.error("MongoDB is not running. Please start MongoDB first.")
-        logger.info("To start MongoDB: mongod")
+        logger.error("Local database is not available. Please run setup_mongodb_simple.py first.")
         return False
     
     # Check AI models

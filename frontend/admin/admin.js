@@ -70,15 +70,20 @@ class AdminDashboard {
             const response = await fetch('/api/admin/dashboard');
             const data = await response.json();
             
-            // Update stats cards
-            document.getElementById('total-customers').textContent = data.total_customers;
-            document.getElementById('total-agents').textContent = data.total_agents;
-            document.getElementById('total-tickets').textContent = data.total_tickets;
-            document.getElementById('active-conversations').textContent = data.active_conversations;
+            // Update stats cards with safety checks
+            const totalCustomersEl = document.getElementById('total-customers');
+            const totalAgentsEl = document.getElementById('total-agents');
+            const totalTicketsEl = document.getElementById('total-tickets');
+            const activeConversationsEl = document.getElementById('active-conversations');
+            
+            if (totalCustomersEl) totalCustomersEl.textContent = data.total_customers || '0';
+            if (totalAgentsEl) totalAgentsEl.textContent = data.total_agents || '0';
+            if (totalTicketsEl) totalTicketsEl.textContent = data.total_tickets || '0';
+            if (activeConversationsEl) activeConversationsEl.textContent = data.active_conversations || '0';
             
             // Load recent activity
-            this.loadRecentConversations();
-            this.loadRecentTickets();
+            // this.loadRecentConversations(); // Temporarily disabled
+            // this.loadRecentTickets(); // Temporarily disabled
             
         } catch (error) {
             console.error('Error loading dashboard:', error);
@@ -92,14 +97,25 @@ class AdminDashboard {
             const users = await response.json();
             
             const tbody = document.getElementById('users-table-body');
+            if (!tbody) {
+                console.warn('Users table body not found');
+                return;
+            }
+            
             tbody.innerHTML = '';
+            
+            if (!Array.isArray(users)) {
+                console.error('Users data is not an array:', users);
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Error: Invalid users data</td></tr>';
+                return;
+            }
             
             users.forEach(user => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td>${user.first_name} ${user.last_name}</td>
-                    <td>${user.email}</td>
-                    <td><span class="badge bg-primary">${user.role}</span></td>
+                    <td>${user.first_name || ''} ${user.last_name || ''}</td>
+                    <td>${user.email || 'N/A'}</td>
+                    <td><span class="badge bg-primary">${user.role || 'Unknown'}</span></td>
                     <td>
                         <span class="badge ${user.is_active ? 'bg-success' : 'bg-danger'}">
                             ${user.is_active ? 'Active' : 'Inactive'}
@@ -107,7 +123,7 @@ class AdminDashboard {
                     </td>
                     <td>${user.last_login ? new Date(user.last_login).toLocaleDateString() : 'Never'}</td>
                     <td>
-                        <button class="btn btn-sm btn-outline-primary" onclick="adminDashboard.toggleUserStatus('${user.id}', ${user.is_active})">
+                        <button class="btn btn-sm btn-outline-primary" onclick="adminDashboard.toggleUserStatus('${user.id || ''}', ${user.is_active})">
                             ${user.is_active ? 'Deactivate' : 'Activate'}
                         </button>
                     </td>
@@ -127,7 +143,18 @@ class AdminDashboard {
             const agents = await response.json();
             
             const container = document.getElementById('agents-performance');
+            if (!container) {
+                console.warn('Agents performance container not found');
+                return;
+            }
+            
             container.innerHTML = '';
+            
+            if (!Array.isArray(agents)) {
+                console.error('Agents data is not an array:', agents);
+                container.innerHTML = '<div class="alert alert-danger">Error: Invalid agents data</div>';
+                return;
+            }
             
             agents.forEach(agent => {
                 const agentCard = document.createElement('div');
@@ -136,31 +163,31 @@ class AdminDashboard {
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-3">
-                                <h6>${agent.agent_id}</h6>
-                                <small class="text-muted">${agent.skills.join(', ')}</small>
+                                <h6>${agent.agent_id || 'Unknown'}</h6>
+                                <small class="text-muted">${Array.isArray(agent.skills) ? agent.skills.join(', ') : 'No skills'}</small>
                             </div>
                             <div class="col-md-3">
                                 <div class="text-center">
-                                    <h4 class="text-primary">${agent.tickets_resolved}</h4>
+                                    <h4 class="text-primary">${agent.tickets_resolved || 0}</h4>
                                     <small>Resolved</small>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="text-center">
-                                    <h4 class="text-success">${agent.resolution_rate.toFixed(1)}%</h4>
+                                    <h4 class="text-success">${agent.resolution_rate ? agent.resolution_rate.toFixed(1) : 0}%</h4>
                                     <small>Resolution Rate</small>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="text-center">
-                                    <h4 class="text-warning">${agent.avg_resolution_time_minutes}</h4>
+                                    <h4 class="text-warning">${agent.avg_resolution_time_minutes || 0}</h4>
                                     <small>Avg Time (min)</small>
                                 </div>
                             </div>
                         </div>
                         <div class="mt-3">
-                            <span class="badge bg-info">${agent.current_status}</span>
-                            <span class="badge bg-secondary">${agent.languages.join(', ')}</span>
+                            <span class="badge bg-info">${agent.current_status || 'Unknown'}</span>
+                            <span class="badge bg-secondary">${Array.isArray(agent.languages) ? agent.languages.join(', ') : 'No languages'}</span>
                         </div>
                     </div>
                 `;

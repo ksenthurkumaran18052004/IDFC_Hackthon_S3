@@ -1,53 +1,56 @@
 import os
-from dotenv import load_dotenv
+from pathlib import Path
 
-load_dotenv()
+# Base directory
+BASE_DIR = Path(__file__).resolve().parent
 
+# Database Configuration
+MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
+DATABASE_NAME = os.getenv("DATABASE_NAME", "banking_cx")
+USE_LOCAL_DATABASE = os.getenv("USE_LOCAL_DATABASE", "False").lower() == "true"
+LOCAL_DATABASE_PATH = os.getenv("LOCAL_DATABASE_PATH", "data")
+
+# AI Model Configuration
+USE_TINYLLAMA = os.getenv("USE_TINYLLAMA", "True").lower() == "true"
+TINYLLAMA_LOCAL_PATH = os.getenv("TINYLLAMA_LOCAL_PATH", "tinyllama_model")
+TINYLLAMA_DEVICE = os.getenv("TINYLLAMA_DEVICE", "cpu")
+TINYLLAMA_MAX_TOKENS = int(os.getenv("TINYLLAMA_MAX_TOKENS", "512"))
+TINYLLAMA_TEMPERATURE = float(os.getenv("TINYLLAMA_TEMPERATURE", "0.7"))
+
+# Security Configuration
+SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-here-change-in-production")
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
+ALGORITHM = "HS256"  # JWT algorithm
+
+# Server Configuration
+DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+HOST = os.getenv("HOST", "0.0.0.0")
+PORT = int(os.getenv("PORT", "8000"))
+
+# File Upload Configuration
+UPLOAD_DIR = BASE_DIR / "uploads"
+MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
+
+# Logging Configuration
+LOG_DIR = BASE_DIR / "logs"
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+
+# Frontend Configuration
+FRONTEND_DIR = BASE_DIR / "frontend"
+
+# Create a Config class for backward compatibility
 class Config:
-    # MongoDB Configuration
-    MONGODB_URL = "mongodb://localhost:27017"
-    DATABASE_NAME = "banking_cx"
-    
-    # LLM Configuration
-    USE_TINYLLAMA = True  # Switch to use local TinyLlama instead of Azure
-    TINYLLAMA_MODEL_ID = os.getenv("TINYLLAMA_MODEL_ID", "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
-    # Prefer local folder if present (relative to project root)
-    TINYLLAMA_LOCAL_PATH = os.getenv("TINYLLAMA_LOCAL_PATH", "tinyllama_model")
-    TINYLLAMA_DEVICE = os.getenv("TINYLLAMA_DEVICE", "cpu")  # "cuda" if GPU available
-    TINYLLAMA_MAX_TOKENS = int(os.getenv("TINYLLAMA_MAX_TOKENS", "256"))
-    TINYLLAMA_TEMPERATURE = float(os.getenv("TINYLLAMA_TEMPERATURE", "0.7"))
-    HF_HUB_OFFLINE = os.getenv("HF_HUB_OFFLINE", "1")  # default offline to avoid downloads
-
-    # Azure OpenAI Configuration (unused when USE_TINYLLAMA=True)
-    AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY", "")
-    AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT", "")
-    AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2024-12-01-preview")
-    AZURE_OPENAI_DEPLOYMENT_NAME = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "")
-    
-    # JWT Configuration
-    SECRET_KEY = "your-secret-key-here-change-in-production"
-    ALGORITHM = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES = 30
-    
-    # Application Configuration
-    APP_NAME = "GenAI Banking CX Platform"
-    DEBUG = True
-    HOST = "0.0.0.0"
-    PORT = 8000
-    
-    # Redis Configuration
-    REDIS_URL = "redis://localhost:6379"
-    
-    # File Upload Configuration
-    UPLOAD_DIR = "uploads"
-    MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
-    
-    # AI Model Configuration
-    SENTIMENT_MODEL = "cardiffnlp/twitter-roberta-base-sentiment-latest"
-    INTENT_MODEL = "facebook/bart-large-mnli"
-    FRAUD_DETECTION_MODEL = "distilbert-base-uncased"  # More suitable for text classification
-    
-    # Customer Service Configuration
-    DEFAULT_RESPONSE_TIME = 30  # seconds
-    MAX_CONVERSATION_HISTORY = 50
-    MULTILINGUAL_SUPPORT = ["en", "hi", "ta", "te", "bn", "mr", "gu", "kn", "ml", "pa"]
+    SECRET_KEY = SECRET_KEY
+    ALGORITHM = ALGORITHM
+    ACCESS_TOKEN_EXPIRE_MINUTES = ACCESS_TOKEN_EXPIRE_MINUTES
+    MONGODB_URL = MONGODB_URL
+    DATABASE_NAME = DATABASE_NAME
+    USE_LOCAL_DATABASE = USE_LOCAL_DATABASE
+    DEBUG = DEBUG
+    HOST = HOST
+    PORT = PORT
+    USE_TINYLLAMA = USE_TINYLLAMA
+    TINYLLAMA_LOCAL_PATH = TINYLLAMA_LOCAL_PATH
+    TINYLLAMA_DEVICE = TINYLLAMA_DEVICE
+    TINYLLAMA_MAX_TOKENS = TINYLLAMA_MAX_TOKENS
+    TINYLLAMA_TEMPERATURE = TINYLLAMA_TEMPERATURE

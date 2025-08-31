@@ -1,0 +1,13 @@
+[
+  {
+    "ticket_id": "TICKET001",
+    "customer_id": "CUST001",
+    "subject": "Card freeze request",
+    "description": "Customer requested to freeze their debit card",
+    "status": "resolved",
+    "priority": "high",
+    "assigned_to": "AGENT001",
+    "created_at": "2025-08-29T21:44:56.647233",
+    "resolved_at": "2025-08-29T21:44:56.647233"
+  }
+]

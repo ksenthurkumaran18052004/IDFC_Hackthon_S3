@@ -1,0 +1,18 @@
+[
+  {
+    "email": "admin@bank.com",
+    "password": "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj4J/HS.iQe",
+    "role": "admin",
+    "name": "System Administrator",
+    "created_at": "2025-08-29T21:44:56.638999",
+    "is_active": true
+  },
+  {
+    "email": "manager@bank.com",
+    "password": "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj4J/HS.iQe",
+    "role": "manager",
+    "name": "Branch Manager",
+    "created_at": "2025-08-29T21:44:56.638999",
+    "is_active": true
+  }
+]

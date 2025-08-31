@@ -1,0 +1,27 @@
+[
+  {
+    "conversation_id": "CONV001",
+    "customer_id": "CUST001",
+    "messages": [
+      {
+        "message_id": "MSG001",
+        "sender": "customer",
+        "content": "Hello, I need to freeze my debit card",
+        "timestamp": "2025-08-29T21:44:56.647233",
+        "language": "en"
+      },
+      {
+        "message_id": "MSG002",
+        "sender": "ai",
+        "content": "I'll help you freeze your debit card. Your card has been frozen successfully. You can unfreeze it anytime through the app or by calling us.",
+        "timestamp": "2025-08-29T21:44:56.647233",
+        "language": "en",
+        "action_executed": "freeze_card",
+        "action_status": "success"
+      }
+    ],
+    "status": "completed",
+    "created_at": "2025-08-29T21:44:56.647233",
+    "updated_at": "2025-08-29T21:44:56.647233"
+  }
+]

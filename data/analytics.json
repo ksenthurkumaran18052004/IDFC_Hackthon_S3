@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2025-08-29",
+    "total_customers": 1500,
+    "active_conversations": 45,
+    "resolved_tickets": 120,
+    "average_response_time": 15.5,
+    "customer_satisfaction": 4.7,
+    "fraud_alerts": 3,
+    "total_transactions": 2500,
+    "successful_actions": 98.5
+  }
+]

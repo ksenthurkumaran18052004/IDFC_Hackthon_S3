@@ -8,7 +8,9 @@ import os
 from pathlib import Path
 
 from database import connect_to_mongo, close_mongo_connection
-from routers import customer_router, agent_router, admin_router, analytics_router, auth_router
+from routers import customer_router, agent_router, analytics_router
+from routers.admin_router_dev import router as admin_router_dev
+from routers.auth_router_dev import router as auth_router_dev
 from ai_engine import AIEngine
 
 # Configure logging
@@ -64,10 +66,10 @@ app.add_middleware(
 )
 
 # Include routers
-app.include_router(auth_router.router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(auth_router_dev, prefix="/api/auth", tags=["Authentication"])
 app.include_router(customer_router.router, prefix="/api/customer", tags=["Customer"])
 app.include_router(agent_router.router, prefix="/api/agent", tags=["Agent"])
-app.include_router(admin_router.router, prefix="/api/admin", tags=["Admin"])
+app.include_router(admin_router_dev, prefix="/api/admin", tags=["Admin"])
 app.include_router(analytics_router.router, prefix="/api/analytics", tags=["Analytics"])
 
 # Mount static files
@@ -189,17 +191,38 @@ async def customer_portal():
 # Admin dashboard redirect
 @app.get("/admin")
 async def admin_dashboard():
-    """Redirect to admin dashboard."""
+    """Redirect to admin login page."""
     return HTMLResponse(content="""
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Redirecting to Admin Dashboard...</title>
-        <meta http-equiv="refresh" content="0; url=/frontend/admin/index.html">
+        <title>Redirecting to Admin Login...</title>
+        <meta http-equiv="refresh" content="0; url=/frontend/admin/login.html">
+        <style>
+            body { font-family: Arial, sans-serif; margin: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: white; display: flex; align-items: center; justify-content: center; }
+            .container { max-width: 600px; margin: 0 auto; background: rgba(255,255,255,0.1); padding: 40px; border-radius: 15px; backdrop-filter: blur(10px); text-align: center; }
+            .spinner { border: 4px solid rgba(255,255,255,0.3); border-radius: 50%; border-top: 4px solid white; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+            @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+            .button { background: #4CAF50; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: bold; }
+            .button:hover { background: #45a049; transform: scale(1.05); }
+        </style>
     </head>
     <body>
-        <p>Redirecting to Admin Dashboard...</p>
-        <p>If you are not redirected automatically, <a href="/frontend/admin/index.html">click here</a>.</p>
+        <div class="container">
+            <h1>🏦 Admin Access</h1>
+            <h2>Redirecting to Admin Login...</h2>
+            
+            <div class="spinner"></div>
+            
+            <p>Please wait while we redirect you to the secure admin login page.</p>
+            
+            <div style="margin: 30px 0;">
+                <a href="/frontend/admin/login.html" class="button">🔐 Go to Admin Login</a>
+                <a href="/" class="button">🏠 Back to Home</a>
+            </div>
+            
+            <p><small>If you are not redirected automatically, click the button above.</small></p>
+        </div>
     </body>
     </html>
     """)

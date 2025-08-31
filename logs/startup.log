@@ -288,3 +288,805 @@
 2025-08-27 22:42:10,811 - INFO - Database initialized successfully
 2025-08-27 22:42:10,811 - INFO - AI Engine initialized (models will load on first use)
 2025-08-27 22:42:10,812 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 20:11:29,256 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 20:11:29,256 - INFO - Creating directories...
+2025-08-29 20:11:29,256 - INFO - Created logs
+2025-08-29 20:11:29,264 - INFO - Created uploads
+2025-08-29 20:11:29,265 - INFO - Created frontend/customer
+2025-08-29 20:11:29,267 - INFO - Created frontend/admin
+2025-08-29 20:11:29,268 - INFO - Setting up environment...
+2025-08-29 20:11:29,268 - INFO - Set MONGODB_URL
+2025-08-29 20:11:29,268 - INFO - Set DATABASE_NAME
+2025-08-29 20:11:29,268 - INFO - Set USE_TINYLLAMA
+2025-08-29 20:11:29,268 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 20:11:29,268 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 20:11:29,268 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 20:11:29,268 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 20:11:29,268 - INFO - Set SECRET_KEY
+2025-08-29 20:11:29,268 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 20:11:29,268 - INFO - Set DEBUG
+2025-08-29 20:11:29,268 - INFO - Set HOST
+2025-08-29 20:11:29,268 - INFO - Set PORT
+2025-08-29 20:11:29,268 - INFO - Checking dependencies...
+2025-08-29 20:11:29,268 - ERROR - Missing fastapi
+2025-08-29 20:11:29,268 - ERROR - Missing uvicorn
+2025-08-29 20:11:29,275 - ERROR - Missing motor
+2025-08-29 20:11:29,275 - ERROR - Missing pymongo
+2025-08-29 20:11:36,414 - INFO - OK transformers
+2025-08-29 20:11:36,414 - INFO - OK torch
+2025-08-29 20:11:36,414 - ERROR - Missing langchain
+2025-08-29 20:11:36,414 - ERROR - Missing python-jose
+2025-08-29 20:11:36,414 - ERROR - Missing passlib
+2025-08-29 20:11:36,414 - ERROR - Missing python-multipart
+2025-08-29 20:11:36,414 - ERROR - Missing packages: fastapi, uvicorn, motor, pymongo, langchain, python-jose, passlib, python-multipart
+2025-08-29 20:11:36,414 - INFO - Installing missing packages...
+2025-08-29 20:13:29,431 - INFO - All dependencies are available
+2025-08-29 20:13:29,431 - INFO - Checking MongoDB connection...
+2025-08-29 20:14:00,682 - ERROR - MongoDB connection failed: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 68b1bc92e5feaa1318b13798, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2025-08-29 20:14:00,682 - ERROR - MongoDB is not running. Please start MongoDB first.
+2025-08-29 20:14:00,682 - INFO - To start MongoDB: mongod
+2025-08-29 21:45:30,382 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 21:45:30,386 - INFO - Creating directories...
+2025-08-29 21:45:30,386 - INFO - Created logs
+2025-08-29 21:45:30,386 - INFO - Created uploads
+2025-08-29 21:45:30,387 - INFO - Created frontend/customer
+2025-08-29 21:45:30,387 - INFO - Created frontend/admin
+2025-08-29 21:45:30,387 - INFO - Setting up environment...
+2025-08-29 21:45:30,387 - INFO - Set MONGODB_URL
+2025-08-29 21:45:30,387 - INFO - Set DATABASE_NAME
+2025-08-29 21:45:30,387 - INFO - Set USE_TINYLLAMA
+2025-08-29 21:45:30,387 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 21:45:30,387 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 21:45:30,387 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 21:45:30,387 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 21:45:30,391 - INFO - Set SECRET_KEY
+2025-08-29 21:45:30,391 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 21:45:30,391 - INFO - Set DEBUG
+2025-08-29 21:45:30,391 - INFO - Set HOST
+2025-08-29 21:45:30,391 - INFO - Set PORT
+2025-08-29 21:45:30,392 - INFO - Checking dependencies...
+2025-08-29 21:45:31,622 - INFO - OK fastapi
+2025-08-29 21:45:31,740 - INFO - OK uvicorn
+2025-08-29 21:45:32,804 - INFO - OK motor
+2025-08-29 21:45:32,804 - INFO - OK pymongo
+2025-08-29 21:45:37,605 - INFO - OK transformers
+2025-08-29 21:45:37,605 - INFO - OK torch
+2025-08-29 21:45:37,673 - INFO - OK langchain
+2025-08-29 21:45:37,673 - ERROR - Missing python-jose
+2025-08-29 21:45:37,673 - INFO - OK passlib
+2025-08-29 21:45:37,673 - INFO - OK python-multipart
+2025-08-29 21:45:37,673 - ERROR - Missing packages: python-jose
+2025-08-29 21:45:37,673 - INFO - Installing missing packages...
+2025-08-29 21:45:40,592 - INFO - All dependencies are available
+2025-08-29 21:45:40,592 - INFO - Checking MongoDB connection...
+2025-08-29 21:46:11,107 - ERROR - MongoDB connection failed: localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 68b1d22c7bab8f67bbf06452, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No connection could be made because the target machine actively refused it (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2025-08-29 21:46:11,107 - ERROR - MongoDB is not running. Please start MongoDB first.
+2025-08-29 21:46:11,107 - INFO - To start MongoDB: mongod
+2025-08-29 21:48:33,132 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 21:48:33,132 - INFO - Creating directories...
+2025-08-29 21:48:33,132 - INFO - Created logs
+2025-08-29 21:48:33,138 - INFO - Created uploads
+2025-08-29 21:48:33,138 - INFO - Created frontend/customer
+2025-08-29 21:48:33,138 - INFO - Created frontend/admin
+2025-08-29 21:48:33,138 - INFO - Setting up environment...
+2025-08-29 21:48:33,138 - INFO - Set MONGODB_URL
+2025-08-29 21:48:33,138 - INFO - Set DATABASE_NAME
+2025-08-29 21:48:33,138 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 21:48:33,138 - INFO - Set USE_TINYLLAMA
+2025-08-29 21:48:33,138 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 21:48:33,138 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 21:48:33,138 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 21:48:33,138 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 21:48:33,138 - INFO - Set SECRET_KEY
+2025-08-29 21:48:33,146 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 21:48:33,146 - INFO - Set DEBUG
+2025-08-29 21:48:33,146 - INFO - Set HOST
+2025-08-29 21:48:33,146 - INFO - Set PORT
+2025-08-29 21:48:33,146 - INFO - Checking dependencies...
+2025-08-29 21:48:33,742 - INFO - OK fastapi
+2025-08-29 21:48:33,849 - INFO - OK uvicorn
+2025-08-29 21:48:34,831 - INFO - OK motor
+2025-08-29 21:48:34,831 - INFO - OK pymongo
+2025-08-29 21:48:37,533 - INFO - OK transformers
+2025-08-29 21:48:37,533 - INFO - OK torch
+2025-08-29 21:48:37,581 - INFO - OK langchain
+2025-08-29 21:48:37,581 - ERROR - Missing python-jose
+2025-08-29 21:48:37,581 - INFO - OK passlib
+2025-08-29 21:48:37,581 - INFO - OK python-multipart
+2025-08-29 21:48:37,581 - ERROR - Missing packages: python-jose
+2025-08-29 21:48:37,581 - INFO - Installing missing packages...
+2025-08-29 21:48:40,060 - INFO - All dependencies are available
+2025-08-29 21:48:40,060 - INFO - Checking local database...
+2025-08-29 21:48:40,060 - INFO - Local database is available
+2025-08-29 21:48:40,060 - INFO - Checking AI models...
+2025-08-29 21:48:40,060 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 21:48:40,060 - INFO - Starting FastAPI application...
+2025-08-29 21:48:40,162 - ERROR - Failed to start application: email-validator is not installed, run `pip install pydantic[email]`
+2025-08-29 21:49:07,491 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 21:49:07,492 - INFO - Creating directories...
+2025-08-29 21:49:07,492 - INFO - Created logs
+2025-08-29 21:49:07,492 - INFO - Created uploads
+2025-08-29 21:49:07,492 - INFO - Created frontend/customer
+2025-08-29 21:49:07,492 - INFO - Created frontend/admin
+2025-08-29 21:49:07,492 - INFO - Setting up environment...
+2025-08-29 21:49:07,495 - INFO - Set MONGODB_URL
+2025-08-29 21:49:07,495 - INFO - Set DATABASE_NAME
+2025-08-29 21:49:07,495 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 21:49:07,495 - INFO - Set USE_TINYLLAMA
+2025-08-29 21:49:07,495 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 21:49:07,495 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 21:49:07,495 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 21:49:07,495 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 21:49:07,495 - INFO - Set SECRET_KEY
+2025-08-29 21:49:07,495 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 21:49:07,495 - INFO - Set DEBUG
+2025-08-29 21:49:07,495 - INFO - Set HOST
+2025-08-29 21:49:07,495 - INFO - Set PORT
+2025-08-29 21:49:07,495 - INFO - Checking dependencies...
+2025-08-29 21:49:08,256 - INFO - OK fastapi
+2025-08-29 21:49:08,326 - INFO - OK uvicorn
+2025-08-29 21:49:09,222 - INFO - OK motor
+2025-08-29 21:49:09,222 - INFO - OK pymongo
+2025-08-29 21:49:11,589 - INFO - OK transformers
+2025-08-29 21:49:11,589 - INFO - OK torch
+2025-08-29 21:49:11,647 - INFO - OK langchain
+2025-08-29 21:49:11,647 - ERROR - Missing python-jose
+2025-08-29 21:49:11,647 - INFO - OK passlib
+2025-08-29 21:49:11,647 - INFO - OK python-multipart
+2025-08-29 21:49:11,647 - ERROR - Missing packages: python-jose
+2025-08-29 21:49:11,647 - INFO - Installing missing packages...
+2025-08-29 21:49:13,789 - INFO - All dependencies are available
+2025-08-29 21:49:13,789 - INFO - Checking local database...
+2025-08-29 21:49:13,792 - INFO - Local database is available
+2025-08-29 21:49:13,792 - INFO - Checking AI models...
+2025-08-29 21:49:13,792 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 21:49:13,792 - INFO - Starting FastAPI application...
+2025-08-29 21:49:30,122 - INFO - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-08-29 21:49:30,122 - INFO - NumExpr defaulting to 8 threads.
+2025-08-29 21:49:41,105 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 21:49:41,130 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 21:49:41,175 - INFO - Platform is starting up...
+2025-08-29 21:49:41,175 - INFO - Please wait for the application to fully initialize...
+2025-08-29 21:49:51,464 - INFO - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-08-29 21:49:51,464 - INFO - NumExpr defaulting to 8 threads.
+2025-08-29 21:49:57,172 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 21:49:57,189 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 21:49:57,244 - INFO - Connected to local database successfully!
+2025-08-29 21:49:57,244 - INFO - Created collection: users
+2025-08-29 21:49:57,244 - INFO - Created collection: fraud_alerts
+2025-08-29 21:49:57,244 - INFO - Created collection: feedback
+2025-08-29 21:49:57,244 - INFO - Created collection: training_data
+2025-08-29 21:49:57,252 - INFO - Created collection: ai_models
+2025-08-29 21:49:57,252 - INFO - Created collection: audit_logs
+2025-08-29 21:49:57,252 - INFO - Database initialized successfully
+2025-08-29 21:49:57,252 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 21:49:57,252 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 22:01:23,394 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 22:01:23,394 - INFO - Creating directories...
+2025-08-29 22:01:23,403 - INFO - Created logs
+2025-08-29 22:01:23,403 - INFO - Created uploads
+2025-08-29 22:01:23,403 - INFO - Created frontend/customer
+2025-08-29 22:01:23,403 - INFO - Created frontend/admin
+2025-08-29 22:01:23,403 - INFO - Setting up environment...
+2025-08-29 22:01:23,403 - INFO - Set MONGODB_URL
+2025-08-29 22:01:23,403 - INFO - Set DATABASE_NAME
+2025-08-29 22:01:23,403 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 22:01:23,403 - INFO - Set USE_TINYLLAMA
+2025-08-29 22:01:23,408 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 22:01:23,408 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 22:01:23,408 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 22:01:23,408 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 22:01:23,409 - INFO - Set SECRET_KEY
+2025-08-29 22:01:23,409 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 22:01:23,409 - INFO - Set DEBUG
+2025-08-29 22:01:23,409 - INFO - Set HOST
+2025-08-29 22:01:23,409 - INFO - Set PORT
+2025-08-29 22:01:23,409 - INFO - Checking dependencies...
+2025-08-29 22:01:23,409 - ERROR - Missing fastapi
+2025-08-29 22:01:23,409 - ERROR - Missing uvicorn
+2025-08-29 22:01:23,411 - ERROR - Missing motor
+2025-08-29 22:01:23,412 - ERROR - Missing pymongo
+2025-08-29 22:01:23,412 - ERROR - Missing transformers
+2025-08-29 22:01:23,412 - ERROR - Missing torch
+2025-08-29 22:01:23,412 - ERROR - Missing langchain
+2025-08-29 22:01:23,412 - ERROR - Missing python-jose
+2025-08-29 22:01:23,412 - ERROR - Missing passlib
+2025-08-29 22:01:23,412 - ERROR - Missing python-multipart
+2025-08-29 22:01:23,412 - ERROR - Missing packages: fastapi, uvicorn, motor, pymongo, transformers, torch, langchain, python-jose, passlib, python-multipart
+2025-08-29 22:01:23,417 - INFO - Installing missing packages...
+2025-08-29 22:18:07,598 - INFO - All dependencies are available
+2025-08-29 22:18:07,605 - INFO - Checking local database...
+2025-08-29 22:18:07,605 - INFO - Local database is available
+2025-08-29 22:18:07,605 - INFO - Checking AI models...
+2025-08-29 22:18:07,605 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 22:18:07,612 - INFO - Starting FastAPI application...
+2025-08-29 22:18:14,536 - ERROR - Failed to start application: No module named 'dotenv'
+2025-08-29 23:27:04,898 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:27:04,898 - INFO - Creating directories...
+2025-08-29 23:27:04,901 - INFO - Created logs
+2025-08-29 23:27:04,901 - INFO - Created uploads
+2025-08-29 23:27:04,901 - INFO - Created frontend/customer
+2025-08-29 23:27:04,902 - INFO - Created frontend/admin
+2025-08-29 23:27:04,902 - INFO - Setting up environment...
+2025-08-29 23:27:04,902 - INFO - Set MONGODB_URL
+2025-08-29 23:27:04,902 - INFO - Set DATABASE_NAME
+2025-08-29 23:27:04,902 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:27:04,903 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:27:04,903 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:27:04,903 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:27:04,903 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:27:04,904 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:27:04,904 - INFO - Set SECRET_KEY
+2025-08-29 23:27:04,905 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:27:04,905 - INFO - Set DEBUG
+2025-08-29 23:27:04,905 - INFO - Set HOST
+2025-08-29 23:27:04,905 - INFO - Set PORT
+2025-08-29 23:27:04,905 - INFO - Checking dependencies...
+2025-08-29 23:27:06,935 - INFO - OK fastapi
+2025-08-29 23:27:07,240 - INFO - OK uvicorn
+2025-08-29 23:27:07,263 - INFO - OK motor
+2025-08-29 23:27:08,265 - INFO - OK pymongo
+2025-08-29 23:27:40,318 - INFO - OK transformers
+2025-08-29 23:27:40,319 - INFO - OK torch
+2025-08-29 23:27:40,727 - INFO - OK langchain
+2025-08-29 23:27:40,728 - ERROR - Missing python-jose
+2025-08-29 23:27:40,744 - INFO - OK passlib
+2025-08-29 23:27:40,745 - INFO - OK python-multipart
+2025-08-29 23:27:40,745 - ERROR - Missing packages: python-jose
+2025-08-29 23:27:40,745 - INFO - Installing missing packages...
+2025-08-29 23:27:48,094 - INFO - All dependencies are available
+2025-08-29 23:27:48,094 - INFO - Checking local database...
+2025-08-29 23:27:48,095 - INFO - Local database is available
+2025-08-29 23:27:48,096 - INFO - Checking AI models...
+2025-08-29 23:27:48,096 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:27:48,098 - INFO - Starting FastAPI application...
+2025-08-29 23:27:48,546 - ERROR - Failed to start application: No module named 'dotenv'
+2025-08-29 23:35:20,262 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:35:20,263 - INFO - Creating directories...
+2025-08-29 23:35:20,265 - INFO - Created logs
+2025-08-29 23:35:20,266 - INFO - Created uploads
+2025-08-29 23:35:20,266 - INFO - Created frontend/customer
+2025-08-29 23:35:20,267 - INFO - Created frontend/admin
+2025-08-29 23:35:20,267 - INFO - Setting up environment...
+2025-08-29 23:35:20,267 - INFO - Set MONGODB_URL
+2025-08-29 23:35:20,267 - INFO - Set DATABASE_NAME
+2025-08-29 23:35:20,268 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:35:20,268 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:35:20,268 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:35:20,268 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:35:20,269 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:35:20,269 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:35:20,269 - INFO - Set SECRET_KEY
+2025-08-29 23:35:20,269 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:35:20,270 - INFO - Set DEBUG
+2025-08-29 23:35:20,270 - INFO - Set HOST
+2025-08-29 23:35:20,270 - INFO - Set PORT
+2025-08-29 23:35:20,271 - INFO - Checking dependencies...
+2025-08-29 23:35:20,818 - INFO - OK fastapi
+2025-08-29 23:35:20,890 - INFO - OK uvicorn
+2025-08-29 23:35:20,892 - INFO - OK motor
+2025-08-29 23:35:21,006 - INFO - OK pymongo
+2025-08-29 23:35:24,360 - INFO - OK transformers
+2025-08-29 23:35:24,362 - INFO - OK torch
+2025-08-29 23:35:24,398 - INFO - OK langchain
+2025-08-29 23:35:24,399 - ERROR - Missing python-jose
+2025-08-29 23:35:24,400 - INFO - OK passlib
+2025-08-29 23:35:24,400 - INFO - OK python-multipart
+2025-08-29 23:35:24,400 - ERROR - Missing packages: python-jose
+2025-08-29 23:35:24,400 - INFO - Installing missing packages...
+2025-08-29 23:35:25,570 - INFO - All dependencies are available
+2025-08-29 23:35:25,570 - INFO - Checking local database...
+2025-08-29 23:35:25,571 - INFO - Local database is available
+2025-08-29 23:35:25,571 - INFO - Checking AI models...
+2025-08-29 23:35:25,571 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:35:25,572 - INFO - Starting FastAPI application...
+2025-08-29 23:35:25,604 - ERROR - Failed to start application: No module named 'dotenv'
+2025-08-29 23:35:51,976 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:35:51,976 - INFO - Creating directories...
+2025-08-29 23:35:51,977 - INFO - Created logs
+2025-08-29 23:35:51,977 - INFO - Created uploads
+2025-08-29 23:35:51,978 - INFO - Created frontend/customer
+2025-08-29 23:35:51,978 - INFO - Created frontend/admin
+2025-08-29 23:35:51,979 - INFO - Setting up environment...
+2025-08-29 23:35:51,979 - INFO - Set MONGODB_URL
+2025-08-29 23:35:51,979 - INFO - Set DATABASE_NAME
+2025-08-29 23:35:51,980 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:35:51,980 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:35:51,980 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:35:51,980 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:35:51,981 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:35:51,981 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:35:51,981 - INFO - Set SECRET_KEY
+2025-08-29 23:35:51,982 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:35:51,982 - INFO - Set DEBUG
+2025-08-29 23:35:51,983 - INFO - Set HOST
+2025-08-29 23:35:51,983 - INFO - Set PORT
+2025-08-29 23:35:51,983 - INFO - Checking dependencies...
+2025-08-29 23:35:54,654 - INFO - OK fastapi
+2025-08-29 23:35:54,807 - INFO - OK uvicorn
+2025-08-29 23:35:55,874 - INFO - OK motor
+2025-08-29 23:35:55,874 - INFO - OK pymongo
+2025-08-29 23:36:00,833 - INFO - OK transformers
+2025-08-29 23:36:00,833 - INFO - OK torch
+2025-08-29 23:36:00,894 - INFO - OK langchain
+2025-08-29 23:36:00,895 - ERROR - Missing python-jose
+2025-08-29 23:36:00,898 - INFO - OK passlib
+2025-08-29 23:36:00,898 - INFO - OK python-multipart
+2025-08-29 23:36:00,899 - ERROR - Missing packages: python-jose
+2025-08-29 23:36:00,899 - INFO - Installing missing packages...
+2025-08-29 23:36:03,017 - INFO - All dependencies are available
+2025-08-29 23:36:03,017 - INFO - Checking local database...
+2025-08-29 23:36:03,018 - INFO - Local database is available
+2025-08-29 23:36:03,018 - INFO - Checking AI models...
+2025-08-29 23:36:03,018 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:36:03,019 - INFO - Starting FastAPI application...
+2025-08-29 23:36:14,286 - INFO - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-08-29 23:36:14,287 - INFO - NumExpr defaulting to 8 threads.
+2025-08-29 23:36:22,588 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:36:22,598 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:36:22,660 - INFO - Platform is starting up...
+2025-08-29 23:36:22,660 - INFO - Please wait for the application to fully initialize...
+2025-08-29 23:36:35,732 - INFO - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-08-29 23:36:35,733 - INFO - NumExpr defaulting to 8 threads.
+2025-08-29 23:36:41,974 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:36:41,991 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:36:42,067 - INFO - Connected to local database successfully!
+2025-08-29 23:36:42,069 - INFO - Created collection: users
+2025-08-29 23:36:42,150 - INFO - Created collection: fraud_alerts
+2025-08-29 23:36:42,152 - INFO - Created collection: feedback
+2025-08-29 23:36:42,153 - INFO - Created collection: training_data
+2025-08-29 23:36:42,154 - INFO - Created collection: ai_models
+2025-08-29 23:36:42,156 - INFO - Created collection: audit_logs
+2025-08-29 23:36:42,173 - INFO - Database initialized successfully
+2025-08-29 23:36:42,174 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:36:42,174 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 23:37:26,415 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:37:26,416 - INFO - Creating directories...
+2025-08-29 23:37:26,417 - INFO - Created logs
+2025-08-29 23:37:26,417 - INFO - Created uploads
+2025-08-29 23:37:26,418 - INFO - Created frontend/customer
+2025-08-29 23:37:26,418 - INFO - Created frontend/admin
+2025-08-29 23:37:26,418 - INFO - Setting up environment...
+2025-08-29 23:37:26,419 - INFO - Set MONGODB_URL
+2025-08-29 23:37:26,419 - INFO - Set DATABASE_NAME
+2025-08-29 23:37:26,419 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:37:26,419 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:37:26,419 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:37:26,420 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:37:26,420 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:37:26,420 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:37:26,420 - INFO - Set SECRET_KEY
+2025-08-29 23:37:26,420 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:37:26,421 - INFO - Set DEBUG
+2025-08-29 23:37:26,421 - INFO - Set HOST
+2025-08-29 23:37:26,421 - INFO - Set PORT
+2025-08-29 23:37:26,421 - INFO - Checking dependencies...
+2025-08-29 23:37:27,110 - INFO - OK fastapi
+2025-08-29 23:37:27,212 - INFO - OK uvicorn
+2025-08-29 23:37:27,215 - INFO - OK motor
+2025-08-29 23:37:27,357 - INFO - OK pymongo
+2025-08-29 23:37:32,132 - INFO - OK transformers
+2025-08-29 23:37:32,133 - INFO - OK torch
+2025-08-29 23:37:32,193 - INFO - OK langchain
+2025-08-29 23:37:32,194 - ERROR - Missing python-jose
+2025-08-29 23:37:32,196 - INFO - OK passlib
+2025-08-29 23:37:32,196 - INFO - OK python-multipart
+2025-08-29 23:37:32,197 - ERROR - Missing packages: python-jose
+2025-08-29 23:37:32,197 - INFO - Installing missing packages...
+2025-08-29 23:37:34,314 - INFO - All dependencies are available
+2025-08-29 23:37:34,315 - INFO - Checking local database...
+2025-08-29 23:37:34,315 - INFO - Local database is available
+2025-08-29 23:37:34,316 - INFO - Checking AI models...
+2025-08-29 23:37:34,316 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:37:34,317 - INFO - Starting FastAPI application...
+2025-08-29 23:37:34,367 - ERROR - Failed to start application: No module named 'dotenv'
+2025-08-29 23:40:55,140 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:40:55,141 - INFO - Creating directories...
+2025-08-29 23:40:55,141 - INFO - Created logs
+2025-08-29 23:40:55,141 - INFO - Created uploads
+2025-08-29 23:40:55,142 - INFO - Created frontend/customer
+2025-08-29 23:40:55,142 - INFO - Created frontend/admin
+2025-08-29 23:40:55,142 - INFO - Setting up environment...
+2025-08-29 23:40:55,142 - INFO - Set MONGODB_URL
+2025-08-29 23:40:55,142 - INFO - Set DATABASE_NAME
+2025-08-29 23:40:55,142 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:40:55,143 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:40:55,143 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:40:55,143 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:40:55,143 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:40:55,143 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:40:55,143 - INFO - Set SECRET_KEY
+2025-08-29 23:40:55,144 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:40:55,144 - INFO - Set DEBUG
+2025-08-29 23:40:55,144 - INFO - Set HOST
+2025-08-29 23:40:55,144 - INFO - Set PORT
+2025-08-29 23:40:55,144 - INFO - Checking dependencies...
+2025-08-29 23:40:55,527 - INFO - OK fastapi
+2025-08-29 23:40:55,579 - INFO - OK uvicorn
+2025-08-29 23:40:55,581 - INFO - OK motor
+2025-08-29 23:40:55,679 - INFO - OK pymongo
+2025-08-29 23:40:58,017 - INFO - OK transformers
+2025-08-29 23:40:58,018 - INFO - OK torch
+2025-08-29 23:40:58,045 - INFO - OK langchain
+2025-08-29 23:40:58,045 - ERROR - Missing python-jose
+2025-08-29 23:40:58,046 - INFO - OK passlib
+2025-08-29 23:40:58,046 - INFO - OK python-multipart
+2025-08-29 23:40:58,047 - ERROR - Missing packages: python-jose
+2025-08-29 23:40:58,047 - INFO - Installing missing packages...
+2025-08-29 23:40:59,139 - INFO - All dependencies are available
+2025-08-29 23:40:59,139 - INFO - Checking local database...
+2025-08-29 23:40:59,140 - INFO - Local database is available
+2025-08-29 23:40:59,140 - INFO - Checking AI models...
+2025-08-29 23:40:59,140 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:40:59,141 - INFO - Starting FastAPI application...
+2025-08-29 23:40:59,270 - ERROR - Failed to start application: No module named 'jwt'
+2025-08-29 23:41:04,348 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:41:04,348 - INFO - Creating directories...
+2025-08-29 23:41:04,349 - INFO - Created logs
+2025-08-29 23:41:04,349 - INFO - Created uploads
+2025-08-29 23:41:04,350 - INFO - Created frontend/customer
+2025-08-29 23:41:04,350 - INFO - Created frontend/admin
+2025-08-29 23:41:04,350 - INFO - Setting up environment...
+2025-08-29 23:41:04,350 - INFO - Set MONGODB_URL
+2025-08-29 23:41:04,351 - INFO - Set DATABASE_NAME
+2025-08-29 23:41:04,351 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:41:04,351 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:41:04,351 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:41:04,351 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:41:04,351 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:41:04,352 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:41:04,352 - INFO - Set SECRET_KEY
+2025-08-29 23:41:04,352 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:41:04,352 - INFO - Set DEBUG
+2025-08-29 23:41:04,353 - INFO - Set HOST
+2025-08-29 23:41:04,353 - INFO - Set PORT
+2025-08-29 23:41:04,353 - INFO - Checking dependencies...
+2025-08-29 23:41:04,724 - INFO - OK fastapi
+2025-08-29 23:41:04,762 - INFO - OK uvicorn
+2025-08-29 23:41:04,764 - INFO - OK motor
+2025-08-29 23:41:04,826 - INFO - OK pymongo
+2025-08-29 23:41:06,878 - INFO - OK transformers
+2025-08-29 23:41:06,879 - INFO - OK torch
+2025-08-29 23:41:06,902 - INFO - OK langchain
+2025-08-29 23:41:06,903 - ERROR - Missing python-jose
+2025-08-29 23:41:06,904 - INFO - OK passlib
+2025-08-29 23:41:06,904 - INFO - OK python-multipart
+2025-08-29 23:41:06,904 - ERROR - Missing packages: python-jose
+2025-08-29 23:41:06,904 - INFO - Installing missing packages...
+2025-08-29 23:41:07,885 - INFO - All dependencies are available
+2025-08-29 23:41:07,885 - INFO - Checking local database...
+2025-08-29 23:41:07,885 - INFO - Local database is available
+2025-08-29 23:41:07,885 - INFO - Checking AI models...
+2025-08-29 23:41:07,886 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:41:07,886 - INFO - Starting FastAPI application...
+2025-08-29 23:41:07,958 - ERROR - Failed to start application: No module named 'jwt'
+2025-08-29 23:41:23,731 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:41:23,731 - INFO - Creating directories...
+2025-08-29 23:41:23,731 - INFO - Created logs
+2025-08-29 23:41:23,731 - INFO - Created uploads
+2025-08-29 23:41:23,732 - INFO - Created frontend/customer
+2025-08-29 23:41:23,734 - INFO - Created frontend/admin
+2025-08-29 23:41:23,734 - INFO - Setting up environment...
+2025-08-29 23:41:23,735 - INFO - Set MONGODB_URL
+2025-08-29 23:41:23,735 - INFO - Set DATABASE_NAME
+2025-08-29 23:41:23,736 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:41:23,736 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:41:23,736 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:41:23,736 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:41:23,736 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:41:23,736 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:41:23,736 - INFO - Set SECRET_KEY
+2025-08-29 23:41:23,738 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:41:23,738 - INFO - Set DEBUG
+2025-08-29 23:41:23,738 - INFO - Set HOST
+2025-08-29 23:41:23,738 - INFO - Set PORT
+2025-08-29 23:41:23,739 - INFO - Checking dependencies...
+2025-08-29 23:41:24,121 - INFO - OK fastapi
+2025-08-29 23:41:24,160 - INFO - OK uvicorn
+2025-08-29 23:41:24,163 - INFO - OK motor
+2025-08-29 23:41:24,228 - INFO - OK pymongo
+2025-08-29 23:41:25,486 - INFO - FakeTensor cache stats:
+2025-08-29 23:41:25,486 - INFO -   cache_hits: 0
+2025-08-29 23:41:25,487 - INFO -   cache_misses: 0
+2025-08-29 23:41:47,486 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:41:47,487 - INFO - Creating directories...
+2025-08-29 23:41:47,487 - INFO - Created logs
+2025-08-29 23:41:47,487 - INFO - Created uploads
+2025-08-29 23:41:47,487 - INFO - Created frontend/customer
+2025-08-29 23:41:47,488 - INFO - Created frontend/admin
+2025-08-29 23:41:47,488 - INFO - Setting up environment...
+2025-08-29 23:41:47,488 - INFO - Set MONGODB_URL
+2025-08-29 23:41:47,488 - INFO - Set DATABASE_NAME
+2025-08-29 23:41:47,488 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:41:47,488 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:41:47,489 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:41:47,489 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:41:47,489 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:41:47,489 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:41:47,489 - INFO - Set SECRET_KEY
+2025-08-29 23:41:47,489 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:41:47,489 - INFO - Set DEBUG
+2025-08-29 23:41:47,489 - INFO - Set HOST
+2025-08-29 23:41:47,490 - INFO - Set PORT
+2025-08-29 23:41:47,490 - INFO - Checking dependencies...
+2025-08-29 23:41:47,792 - INFO - OK fastapi
+2025-08-29 23:41:47,829 - INFO - OK uvicorn
+2025-08-29 23:41:47,831 - INFO - OK motor
+2025-08-29 23:41:47,891 - INFO - OK pymongo
+2025-08-29 23:41:49,974 - INFO - OK transformers
+2025-08-29 23:41:49,975 - INFO - OK torch
+2025-08-29 23:41:49,998 - INFO - OK langchain
+2025-08-29 23:41:49,999 - ERROR - Missing python-jose
+2025-08-29 23:41:50,001 - INFO - OK passlib
+2025-08-29 23:41:50,001 - INFO - OK python-multipart
+2025-08-29 23:41:50,001 - ERROR - Missing packages: python-jose
+2025-08-29 23:41:50,002 - INFO - Installing missing packages...
+2025-08-29 23:41:51,018 - INFO - All dependencies are available
+2025-08-29 23:41:51,019 - INFO - Checking local database...
+2025-08-29 23:41:51,019 - INFO - Local database is available
+2025-08-29 23:41:51,019 - INFO - Checking AI models...
+2025-08-29 23:41:51,020 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:41:51,020 - INFO - Starting FastAPI application...
+2025-08-29 23:41:51,336 - ERROR - Failed to start application: email-validator is not installed, run `pip install pydantic[email]`
+2025-08-29 23:42:05,619 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:42:05,619 - INFO - Creating directories...
+2025-08-29 23:42:05,620 - INFO - Created logs
+2025-08-29 23:42:05,620 - INFO - Created uploads
+2025-08-29 23:42:05,620 - INFO - Created frontend/customer
+2025-08-29 23:42:05,622 - INFO - Created frontend/admin
+2025-08-29 23:42:05,622 - INFO - Setting up environment...
+2025-08-29 23:42:05,622 - INFO - Set MONGODB_URL
+2025-08-29 23:42:05,623 - INFO - Set DATABASE_NAME
+2025-08-29 23:42:05,623 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:42:05,623 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:42:05,623 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:42:05,624 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:42:05,624 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:42:05,625 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:42:05,625 - INFO - Set SECRET_KEY
+2025-08-29 23:42:05,625 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:42:05,626 - INFO - Set DEBUG
+2025-08-29 23:42:05,626 - INFO - Set HOST
+2025-08-29 23:42:05,626 - INFO - Set PORT
+2025-08-29 23:42:05,626 - INFO - Checking dependencies...
+2025-08-29 23:42:06,276 - INFO - OK fastapi
+2025-08-29 23:42:06,329 - INFO - OK uvicorn
+2025-08-29 23:42:06,332 - INFO - OK motor
+2025-08-29 23:42:06,419 - INFO - OK pymongo
+2025-08-29 23:42:09,870 - INFO - OK transformers
+2025-08-29 23:42:09,870 - INFO - OK torch
+2025-08-29 23:42:09,919 - INFO - OK langchain
+2025-08-29 23:42:09,921 - ERROR - Missing python-jose
+2025-08-29 23:42:09,923 - INFO - OK passlib
+2025-08-29 23:42:09,924 - INFO - OK python-multipart
+2025-08-29 23:42:09,924 - ERROR - Missing packages: python-jose
+2025-08-29 23:42:09,925 - INFO - Installing missing packages...
+2025-08-29 23:42:11,676 - INFO - All dependencies are available
+2025-08-29 23:42:11,676 - INFO - Checking local database...
+2025-08-29 23:42:11,677 - INFO - Local database is available
+2025-08-29 23:42:11,677 - INFO - Checking AI models...
+2025-08-29 23:42:11,677 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:42:11,679 - INFO - Starting FastAPI application...
+2025-08-29 23:42:26,168 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:26,265 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:26,554 - INFO - Platform is starting up...
+2025-08-29 23:42:26,559 - INFO - Please wait for the application to fully initialize...
+2025-08-29 23:42:34,856 - INFO - Starting GenAI Banking CX Platform...
+2025-08-29 23:42:34,857 - INFO - Creating directories...
+2025-08-29 23:42:34,858 - INFO - Created logs
+2025-08-29 23:42:34,859 - INFO - Created uploads
+2025-08-29 23:42:34,859 - INFO - Created frontend/customer
+2025-08-29 23:42:34,860 - INFO - Created frontend/admin
+2025-08-29 23:42:34,860 - INFO - Setting up environment...
+2025-08-29 23:42:34,861 - INFO - Set MONGODB_URL
+2025-08-29 23:42:34,861 - INFO - Set DATABASE_NAME
+2025-08-29 23:42:34,862 - INFO - Set USE_LOCAL_DATABASE
+2025-08-29 23:42:34,862 - INFO - Set USE_TINYLLAMA
+2025-08-29 23:42:34,863 - INFO - Set TINYLLAMA_LOCAL_PATH
+2025-08-29 23:42:34,865 - INFO - Set TINYLLAMA_DEVICE
+2025-08-29 23:42:34,869 - INFO - Set TINYLLAMA_MAX_TOKENS
+2025-08-29 23:42:34,870 - INFO - Set TINYLLAMA_TEMPERATURE
+2025-08-29 23:42:34,870 - INFO - Set SECRET_KEY
+2025-08-29 23:42:34,871 - INFO - Set ACCESS_TOKEN_EXPIRE_MINUTES
+2025-08-29 23:42:34,872 - INFO - Set DEBUG
+2025-08-29 23:42:34,873 - INFO - Set HOST
+2025-08-29 23:42:34,874 - INFO - Set PORT
+2025-08-29 23:42:34,875 - INFO - Checking dependencies...
+2025-08-29 23:42:35,591 - INFO - OK fastapi
+2025-08-29 23:42:35,659 - INFO - OK uvicorn
+2025-08-29 23:42:35,662 - INFO - OK motor
+2025-08-29 23:42:35,764 - INFO - OK pymongo
+2025-08-29 23:42:36,432 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:36,475 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:36,651 - INFO - Connected to local database successfully!
+2025-08-29 23:42:36,653 - INFO - Created collection: users
+2025-08-29 23:42:36,659 - INFO - Created collection: fraud_alerts
+2025-08-29 23:42:36,661 - INFO - Created collection: feedback
+2025-08-29 23:42:36,663 - INFO - Created collection: training_data
+2025-08-29 23:42:36,666 - INFO - Created collection: ai_models
+2025-08-29 23:42:36,669 - INFO - Created collection: audit_logs
+2025-08-29 23:42:36,670 - INFO - Database initialized successfully
+2025-08-29 23:42:36,670 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:36,671 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 23:42:39,642 - INFO - OK transformers
+2025-08-29 23:42:39,642 - INFO - OK torch
+2025-08-29 23:42:39,695 - INFO - OK langchain
+2025-08-29 23:42:39,696 - ERROR - Missing python-jose
+2025-08-29 23:42:39,698 - INFO - OK passlib
+2025-08-29 23:42:39,698 - INFO - OK python-multipart
+2025-08-29 23:42:39,699 - ERROR - Missing packages: python-jose
+2025-08-29 23:42:39,699 - INFO - Installing missing packages...
+2025-08-29 23:42:41,809 - INFO - All dependencies are available
+2025-08-29 23:42:41,809 - INFO - Checking local database...
+2025-08-29 23:42:41,810 - INFO - Local database is available
+2025-08-29 23:42:41,810 - INFO - Checking AI models...
+2025-08-29 23:42:41,810 - WARNING - TinyLlama model not found - will use fallback
+2025-08-29 23:42:41,811 - INFO - Starting FastAPI application...
+2025-08-29 23:42:44,597 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:44,609 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:44,664 - INFO - Platform is starting up...
+2025-08-29 23:42:44,665 - INFO - Please wait for the application to fully initialize...
+2025-08-29 23:42:56,623 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:56,646 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:56,757 - INFO - Connected to local database successfully!
+2025-08-29 23:42:56,759 - INFO - Created collection: users
+2025-08-29 23:42:56,766 - INFO - Created collection: fraud_alerts
+2025-08-29 23:42:56,768 - INFO - Created collection: feedback
+2025-08-29 23:42:56,770 - INFO - Created collection: training_data
+2025-08-29 23:42:56,772 - INFO - Created collection: ai_models
+2025-08-29 23:42:56,774 - INFO - Created collection: audit_logs
+2025-08-29 23:42:56,775 - INFO - Database initialized successfully
+2025-08-29 23:42:56,775 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:42:56,776 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 23:43:06,492 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:43:09,279 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:43:32,547 - INFO - Shutting down application...
+2025-08-29 23:43:32,548 - INFO - Closed database connection.
+2025-08-29 23:43:51,379 - INFO - Shutting down application...
+2025-08-29 23:43:51,380 - INFO - Closed database connection.
+2025-08-29 23:44:00,279 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:44:00,304 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:44:00,411 - INFO - Connected to local database successfully!
+2025-08-29 23:44:00,413 - INFO - Created collection: users
+2025-08-29 23:44:00,417 - INFO - Created collection: fraud_alerts
+2025-08-29 23:44:00,418 - INFO - Created collection: feedback
+2025-08-29 23:44:00,419 - INFO - Created collection: training_data
+2025-08-29 23:44:00,421 - INFO - Created collection: ai_models
+2025-08-29 23:44:00,423 - INFO - Created collection: audit_logs
+2025-08-29 23:44:00,424 - INFO - Database initialized successfully
+2025-08-29 23:44:00,425 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:44:00,425 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 23:44:26,377 - INFO - Shutting down application...
+2025-08-29 23:44:26,378 - INFO - Closed database connection.
+2025-08-29 23:44:34,838 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:44:34,875 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:44:35,024 - INFO - Connected to local database successfully!
+2025-08-29 23:44:35,026 - INFO - Created collection: users
+2025-08-29 23:44:35,027 - INFO - Created collection: fraud_alerts
+2025-08-29 23:44:35,030 - INFO - Created collection: feedback
+2025-08-29 23:44:35,032 - INFO - Created collection: training_data
+2025-08-29 23:44:35,033 - INFO - Created collection: ai_models
+2025-08-29 23:44:35,037 - INFO - Created collection: audit_logs
+2025-08-29 23:44:35,039 - INFO - Database initialized successfully
+2025-08-29 23:44:35,040 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:44:35,041 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 23:45:14,558 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:45:19,582 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:45:20,485 - INFO - Shutting down application...
+2025-08-29 23:45:20,485 - INFO - Closed database connection.
+2025-08-29 23:45:31,257 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:45:31,284 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:45:31,385 - INFO - Connected to local database successfully!
+2025-08-29 23:45:31,387 - INFO - Created collection: users
+2025-08-29 23:45:31,389 - INFO - Created collection: fraud_alerts
+2025-08-29 23:45:31,390 - INFO - Created collection: feedback
+2025-08-29 23:45:31,391 - INFO - Created collection: training_data
+2025-08-29 23:45:31,391 - INFO - Created collection: ai_models
+2025-08-29 23:45:31,392 - INFO - Created collection: audit_logs
+2025-08-29 23:45:31,392 - INFO - Database initialized successfully
+2025-08-29 23:45:31,393 - INFO - AI Engine initialized (models will load on first use)
+2025-08-29 23:45:31,393 - INFO - AI engine initialized (models will load on first use)
+2025-08-29 23:45:31,396 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:45:31,398 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:45:31,401 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:45:31,401 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:45:31,404 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:37,448 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:43,336 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:44,235 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:45,100 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:46,037 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:46,453 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:46,468 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:46,471 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:46,475 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:47,568 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:48,654 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:49,303 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:47:50,335 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:48:43,133 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-29 23:48:43,491 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:00:16,056 - INFO - Shutting down application...
+2025-08-30 00:00:16,058 - INFO - Closed database connection.
+2025-08-30 00:11:25,729 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:11:25,754 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:11:25,855 - INFO - Using local database
+2025-08-30 00:11:25,855 - INFO - Database initialized successfully
+2025-08-30 00:11:25,856 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:11:25,856 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:11:25,865 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:11:25,869 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:11:25,872 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:11:25,886 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:11:30,155 - INFO - Shutting down application...
+2025-08-30 00:11:30,156 - INFO - Closed database connection.
+2025-08-30 00:11:58,104 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:11:58,125 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:11:58,216 - INFO - Using local database
+2025-08-30 00:11:58,216 - INFO - Database initialized successfully
+2025-08-30 00:11:58,217 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:11:58,217 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:12:08,869 - INFO - Shutting down application...
+2025-08-30 00:12:08,870 - INFO - Closed database connection.
+2025-08-30 00:12:20,190 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:12:20,210 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:12:20,312 - INFO - Connected to local database successfully!
+2025-08-30 00:12:20,318 - INFO - Database initialized successfully
+2025-08-30 00:12:20,319 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:12:20,319 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:12:39,357 - INFO - Shutting down application...
+2025-08-30 00:12:39,357 - INFO - Closed database connection.
+2025-08-30 00:12:51,744 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:12:51,760 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:12:51,838 - INFO - Using local database
+2025-08-30 00:12:51,839 - INFO - Database initialized successfully
+2025-08-30 00:12:51,839 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:12:51,840 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:14:50,141 - INFO - Shutting down application...
+2025-08-30 00:14:50,142 - INFO - Closed database connection.
+2025-08-30 00:15:05,780 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:15:05,814 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:15:05,923 - INFO - Using local database
+2025-08-30 00:15:05,924 - INFO - Database initialized successfully
+2025-08-30 00:15:05,924 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:15:05,924 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:15:06,550 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:15:27,341 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:15:44,343 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:11,046 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:11,057 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:11,061 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:11,066 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:14,558 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:15,418 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:16:15,870 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:18:00,644 - INFO - Shutting down application...
+2025-08-30 00:18:00,644 - INFO - Closed database connection.
+2025-08-30 00:18:11,431 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:18:11,455 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:18:11,561 - INFO - Using local database
+2025-08-30 00:18:11,561 - INFO - Database initialized successfully
+2025-08-30 00:18:11,562 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:18:11,562 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:18:20,992 - INFO - Shutting down application...
+2025-08-30 00:18:20,993 - INFO - Closed database connection.
+2025-08-30 00:18:31,294 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:18:31,314 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:18:31,412 - INFO - Using local database
+2025-08-30 00:18:31,412 - INFO - Database initialized successfully
+2025-08-30 00:18:31,412 - INFO - AI Engine initialized (models will load on first use)
+2025-08-30 00:18:31,413 - INFO - AI engine initialized (models will load on first use)
+2025-08-30 00:19:52,312 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:19:54,340 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:20:28,613 - ERROR - Error getting recommendations: object dict can't be used in 'await' expression
+2025-08-30 00:20:35,990 - ERROR - Error starting chat session: object dict can't be used in 'await' expression
+2025-08-30 00:20:38,829 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:20:42,314 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:27:05,913 - ERROR - Error authenticating user: object NoneType can't be used in 'await' expression
+2025-08-30 00:27:10,727 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:27:17,868 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:27:37,682 - ERROR - Error authenticating user: object NoneType can't be used in 'await' expression
+2025-08-30 00:27:51,059 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:27:52,789 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:40:08,118 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
+2025-08-30 00:40:09,848 - ERROR - Error getting current user: 'Depends' object has no attribute 'credentials'
